@@ -5,6 +5,7 @@ import { CASE_STUDIES } from '@/content/case-studies';
 import { SITE } from '@/lib/site';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { OG_IMAGES } from '@/lib/seo/og';
 import { CapabilityList } from '@/components/services/CapabilityList';
 import { ServiceFaq } from '@/components/services/ServiceFaq';
 import { SetupGallery } from '@/components/services/SetupGallery';
@@ -48,6 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: `/services/${cat.slug}`,
       title: cat.seo.title,
       description: cat.seo.description,
+      images: OG_IMAGES,
     },
   };
 }

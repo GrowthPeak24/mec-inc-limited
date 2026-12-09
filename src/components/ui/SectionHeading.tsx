@@ -10,6 +10,7 @@ export function SectionHeading({
   align = 'left',
   id,
   className,
+  as: Heading = 'h2',
 }: {
   eyebrow?: string;
   title: ReactNode;
@@ -18,6 +19,8 @@ export function SectionHeading({
   align?: 'left' | 'center';
   id?: string;
   className?: string;
+  /** Use `h1` for the single page title; every other heading stays `h2`. */
+  as?: 'h1' | 'h2';
 }) {
   return (
     <header
@@ -28,7 +31,7 @@ export function SectionHeading({
       )}
     >
       {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
-      <h2
+      <Heading
         id={id}
         className={clsx(
           'text-3xl leading-[1.1] md:text-4xl lg:text-5xl font-semibold',
@@ -36,7 +39,7 @@ export function SectionHeading({
         )}
       >
         {title}
-      </h2>
+      </Heading>
       {intro && (
         <p
           className={clsx(

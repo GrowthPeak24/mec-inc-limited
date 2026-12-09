@@ -35,7 +35,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: s.title,
       description: s.summary,
       url: `/portfolio/${s.slug}`,
-      images: [{ url: s.hero.src.src }],
     },
   };
 }

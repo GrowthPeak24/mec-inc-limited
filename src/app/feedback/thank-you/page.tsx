@@ -5,6 +5,7 @@ import { Section } from '@/components/ui/Section';
 export const metadata: Metadata = {
   title: 'Feedback received',
   description: 'Thank you for sharing your feedback with MEC Inc.',
+  alternates: { canonical: '/feedback/thank-you' },
   robots: { index: false, follow: false },
 };
 

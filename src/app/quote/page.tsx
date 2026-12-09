@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: 'Request a proposal',
   description:
     'Tell us about your event, campaign or brand moment. We\u2019ll come back within one business day.',
+  alternates: { canonical: '/quote' },
   robots: { index: false, follow: false },
 };
 

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     'Tell us how MEC Inc. did. Your feedback shapes the next event, the next campaign, the next team.',
   // Feedback is a private write-only surface — indexing it would surface an
   // empty form with no content value.
+  alternates: { canonical: '/feedback' },
   robots: { index: false, follow: false },
 };
 

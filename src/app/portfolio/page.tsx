@@ -8,6 +8,7 @@ import { PortfolioFilter } from '@/components/portfolio/PortfolioFilter';
 import { PortfolioGrid } from '@/components/portfolio/PortfolioGrid';
 import { EmptyState } from '@/components/portfolio/EmptyState';
 import { QuoteCTA } from '@/components/home/QuoteCTA';
+import { OG_IMAGES } from '@/lib/seo/og';
 
 type SP = { tag?: string | string[] };
 
@@ -36,6 +37,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: '/portfolio' },
+    openGraph: { url: '/portfolio', images: OG_IMAGES },
     robots: tag ? { index: false, follow: true } : undefined,
   };
 }
@@ -56,6 +58,7 @@ export default async function PortfolioPage({
         aside={<PhotoStack images={COVERS} />}
       >
         <SectionHeading
+          as="h1"
           eyebrow="Selected work"
           title="A decade of delivery for Jamaica's enterprise brands."
           intro="Case studies filterable by discipline. Every project scoped, staffed and produced by one accountable MEC team."

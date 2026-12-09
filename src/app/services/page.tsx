@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { SERVICE_PILLARS } from '@/content/service-pillars';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { OG_IMAGES } from '@/lib/seo/og';
 import { PageHero, PhotoStack } from '@/components/ui/PageHero';
 import { PillarPanel } from '@/components/services/PillarPanel';
 import { ProcessSteps } from '@/components/services/ProcessSteps';
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     'Full-service marketing agency, corporate event production and bespoke catering in Kingston, Jamaica. One accountable producer, one scope of work.',
   alternates: { canonical: '/services' },
   openGraph: {
+    images: OG_IMAGES,
     url: '/services',
     title: 'Services in Jamaica | MEC Inc. Limited',
     description:
@@ -33,6 +35,7 @@ export default function ServicesPage() {
       >
         <Reveal>
           <SectionHeading
+            as="h1"
             eyebrow="What we do"
             title="Three disciplines. One producer per engagement."
             intro="Marketing, events and catering are usually briefed to three separate vendors. We deliver them as one integrated scope, with the coordination cost absorbed on our side, not yours."

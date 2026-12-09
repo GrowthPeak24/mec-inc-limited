@@ -8,13 +8,14 @@ import { Reveal } from '@/components/ui/Reveal';
 import { MediaImage } from '@/components/ui/MediaImage';
 import teamImg from '@/assets/media/about/01-team-in-action.avif';
 import { SITE } from '@/lib/site';
+import { OG_IMAGES } from '@/lib/seo/og';
 
 export const metadata: Metadata = {
   title: 'About',
   description:
     'Owner-operated full-service marketing agency and event production company in Kingston, Jamaica. Ten years of integrated delivery for enterprise brands.',
   alternates: { canonical: '/about' },
-  openGraph: { url: '/about' },
+  openGraph: { url: '/about', images: OG_IMAGES },
 };
 
 const TIMELINE = [
@@ -48,6 +49,7 @@ export default function AboutPage() {
       >
         <Reveal>
           <SectionHeading
+            as="h1"
             eyebrow="About MEC Inc."
             title="Marketing, Events and Catering, delivered as one integrated craft."
             intro={`${SITE.legalName} has spent a decade delivering for the brands that set the bar in Jamaican enterprise. We stay small and owner-operated on purpose, so every engagement gets the seniority it was sold on.`}

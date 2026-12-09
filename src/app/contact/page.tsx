@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import { Section } from '@/components/ui/Section';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { SITE } from '@/lib/site';
+import { OG_IMAGES } from '@/lib/seo/og';
 
 export const metadata: Metadata = {
   title: 'Contact',
   description:
     'Contact MEC Inc. for corporate event production, brand activation and bespoke catering in Kingston, Jamaica. Call 876-565-8200 or start a scoped brief.',
   alternates: { canonical: '/contact' },
-  openGraph: { url: '/contact' },
+  openGraph: { url: '/contact', images: OG_IMAGES },
 };
 
 const OPEN_MAPS = `https://www.google.com/maps/search/?api=1&query=${SITE.geo.latitude},${SITE.geo.longitude}`;

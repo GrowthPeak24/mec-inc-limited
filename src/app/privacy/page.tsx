@@ -5,6 +5,7 @@ import { SITE } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Privacy notice',
   description: 'How MEC Inc. Limited handles the information you share with us.',
+  alternates: { canonical: '/privacy' },
   robots: { index: false, follow: false },
 };
 
