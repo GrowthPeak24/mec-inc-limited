@@ -37,7 +37,7 @@ export function Step3Concept() {
   return (
     <div className="space-y-8">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-ink)]/60">
+        <p className="eyebrow text-[var(--color-ink)]/70">
           Step 3 of 4
         </p>
         <h2 className="mt-2 font-[var(--font-display)] text-2xl font-semibold text-[var(--color-ink)] md:text-3xl">

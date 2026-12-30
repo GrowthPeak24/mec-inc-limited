@@ -35,7 +35,7 @@ export default function ContactPage() {
     <Section size="md">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-sapphire)]">
+          <p className="eyebrow text-[var(--color-sapphire)]">
             Contact
           </p>
           <h1 className="mt-3 font-[var(--font-display)] text-3xl font-semibold text-[var(--color-ink)] md:text-4xl">
@@ -52,7 +52,7 @@ export default function ContactPage() {
 
           <dl className="mt-8 space-y-5 text-sm">
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-ink)]/60">
+              <dt className="meta-label text-[var(--color-ink)]/70">
                 Phone
               </dt>
               <dd className="mt-1">
@@ -65,7 +65,7 @@ export default function ContactPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-ink)]/60">
+              <dt className="meta-label text-[var(--color-ink)]/70">
                 Email
               </dt>
               <dd className="mt-1">
@@ -78,7 +78,7 @@ export default function ContactPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-ink)]/60">
+              <dt className="meta-label text-[var(--color-ink)]/70">
                 Office
               </dt>
               <dd className="mt-1 text-base text-[var(--color-ink)]">
@@ -88,7 +88,7 @@ export default function ContactPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-ink)]/60">
+              <dt className="meta-label text-[var(--color-ink)]/70">
                 Hours
               </dt>
               <dd className="mt-1 text-base text-[var(--color-ink)]">

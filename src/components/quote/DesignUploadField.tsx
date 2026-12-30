@@ -111,7 +111,7 @@ export function DesignUploadField() {
 
   return (
     <div className="block">
-      <p id="design-upload-label" className="mb-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-ink)]/70">
+      <p id="design-upload-label" className="mb-1.5 meta-label text-[var(--color-ink)]/70">
         Design upload <span className="text-[var(--color-ink)]/70">(optional)</span>
       </p>
       <p className="mb-3 text-sm text-[var(--color-ink)]/70">

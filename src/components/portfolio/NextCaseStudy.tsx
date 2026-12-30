@@ -8,7 +8,7 @@ export function NextCaseStudy({ study }: { study: CaseStudy }) {
       href={`/portfolio/${study.slug}`}
       className="group relative block overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-ink-2)] text-[var(--color-paper)]"
     >
-      <div className="relative aspect-[16/7] overflow-hidden md:aspect-[21/8]">
+      <div className="absolute inset-0 overflow-hidden">
         <MediaImage
           media={study.hero}
           fill
@@ -17,10 +17,11 @@ export function NextCaseStudy({ study }: { study: CaseStudy }) {
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-r from-[var(--color-ink)] via-[var(--color-ink)]/60 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[var(--color-ink)] via-[var(--color-ink)]/80 to-[var(--color-ink)]/45 md:via-[var(--color-ink)]/60 md:to-transparent"
         />
       </div>
-      <div className="absolute inset-0 flex flex-col justify-center p-8 md:p-14">
+      {/* In flow, not absolute: the text sets the height, so it can never clip. */}
+      <div className="relative flex min-h-[16rem] flex-col justify-center p-8 md:aspect-[21/8] md:min-h-0 md:p-14">
         <p className="eyebrow text-[var(--color-accent-on-dark)]">
           Next case study
         </p>

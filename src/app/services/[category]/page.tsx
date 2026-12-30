@@ -86,15 +86,18 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
             className="object-cover"
           />
           {/* Photo reads through in the upper half; the scrim is ~85% ink from the
-              title block down so the copy holds contrast on any photograph. */}
+              title block down so the copy holds contrast on any photograph. On
+              phones the copy fills nearly the whole height, so it climbs higher. */}
           <div
             aria-hidden
-            className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)] from-0% via-[var(--color-ink)]/85 via-45% to-[var(--color-ink)]/15 to-100%"
+            className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)] from-0% via-[var(--color-ink)]/85 via-80% to-[var(--color-ink)]/40 to-100% md:via-45% md:to-[var(--color-ink)]/15"
           />
         </div>
         <div className="container-x flex min-h-[420px] flex-col justify-end pt-24 pb-16 md:min-h-[520px] md:pt-32 md:pb-24">
           <div className="max-w-3xl">
-            <p className="eyebrow text-[var(--color-accent-on-dark)]">
+            {/* Paper, not the accent: this line sits above the solid part of the
+                scrim, where the accent drops to about 2.3:1 on bright photos. */}
+            <p className="eyebrow text-[var(--color-paper)]">
               Service
             </p>
             <h1 className="mt-4 text-4xl font-semibold tracking-tight md:text-6xl">

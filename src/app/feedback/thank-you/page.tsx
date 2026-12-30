@@ -45,7 +45,7 @@ export default async function FeedbackThankYouPage({
 
         {reference && (
           <div className="mx-auto mt-8 inline-flex flex-col items-center rounded-[var(--radius-md)] border border-[var(--color-line-ink)] bg-[var(--color-sand)] px-6 py-4">
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-ink)]/60">
+            <span className="meta-label text-[var(--color-ink)]/70">
               Reference
             </span>
             <span className="mt-1 font-mono text-lg font-semibold text-[var(--color-ink)]">

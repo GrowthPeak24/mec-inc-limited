@@ -14,7 +14,7 @@ export default function QuotePage() {
   return (
     <Section size="md">
       <header className="mx-auto max-w-3xl text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-sapphire)]">
+        <p className="eyebrow text-[var(--color-sapphire)]">
           Request a proposal
         </p>
         <h1 className="mt-3 font-[var(--font-display)] text-3xl font-semibold text-[var(--color-ink)] md:text-4xl">

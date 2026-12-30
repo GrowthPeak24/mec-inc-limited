@@ -15,14 +15,15 @@ export function TrustStats() {
             aria-hidden
             className="dot-grid hidden w-16 shrink-0 text-[var(--color-ink)] opacity-[0.12] xl:block"
           />
-          <dl className="grid flex-1 grid-cols-3 xl:px-10">
+          {/* Three columns are too narrow for the labels on phones, so stack. */}
+          <dl className="grid flex-1 gap-y-5 min-[480px]:grid-cols-3 xl:px-10">
             {TRUST_STATS.map((s, i) => (
               <div
                 key={s.label}
                 className={
                   i === 0
                     ? 'flex flex-col px-0 pr-4 md:pr-8'
-                    : 'flex flex-col border-l border-[var(--color-line-ink)] pl-4 pr-4 md:pl-8 md:pr-8'
+                    : 'flex flex-col border-[var(--color-line-ink)] min-[480px]:border-l min-[480px]:px-4 md:px-8'
                 }
               >
                 <dd className="font-display text-3xl font-semibold leading-none tracking-tight text-[var(--color-ink)] md:text-4xl">

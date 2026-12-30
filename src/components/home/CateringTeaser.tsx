@@ -34,7 +34,7 @@ export function CateringTeaser() {
           Menus curated around the brief, not a fixed banquet template.
         </h2>
         <p className="mt-4 max-w-xl text-[var(--color-ink)]/70">
-          Whether it&rsquo;s a 40-cover boardroom dinner or a 800-guest gala, our catering team
+          Whether it&rsquo;s a 40-cover boardroom dinner or an 800-guest gala, our catering team
           designs the menu, service style and floor plan around the event&rsquo;s narrative and the
           seniority of the room.
         </p>

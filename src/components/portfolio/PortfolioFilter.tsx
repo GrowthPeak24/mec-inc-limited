@@ -27,8 +27,8 @@ export function PortfolioFilter({ active }: { active: PortfolioTag | null }) {
                 className={clsx(
                   'inline-flex items-center rounded-full border px-4 py-2 text-sm font-medium transition-colors',
                   isActive
-                    ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-paper)]'
-                    : 'border-[var(--color-line-ink)] bg-[var(--color-paper)] text-[var(--color-ink)] hover:border-[var(--color-ink)]',
+                    ? 'border-[var(--color-accent-on-dark)] bg-[var(--color-sapphire)] text-[var(--color-paper)]'
+                    : 'border-[var(--color-line-ink)] bg-[var(--color-paper)] text-[var(--color-ink)] hover:border-[var(--color-accent-on-dark)] hover:text-[var(--color-sapphire)]',
                 )}
               >
                 {c.label}

@@ -28,7 +28,7 @@ export function ClientMarquee() {
   const sized = CLIENT_LOGOS.map((logo) => ({ ...logo, ...fit(logo.src.width, logo.src.height) }));
   const track = [...sized, ...sized];
   return (
-    <div className="marquee" aria-label="Selected MEC clients">
+    <div className="marquee" role="group" aria-label="Selected MEC clients">
       <div className="marquee-track">
         {track.map((logo, i) => (
           <div

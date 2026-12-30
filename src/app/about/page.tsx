@@ -13,7 +13,7 @@ import { OG_IMAGES } from '@/lib/seo/og';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Owner-operated full-service marketing agency and event production company in Kingston, Jamaica. Ten years of integrated delivery for enterprise brands.',
+    'Owner-operated full-service marketing agency and event production company in Kingston, Jamaica. More than a decade of integrated delivery for enterprise brands.',
   alternates: { canonical: '/about' },
   openGraph: { url: '/about', images: OG_IMAGES },
 };
@@ -23,7 +23,7 @@ const TIMELINE = [
   { year: '2016', title: 'First enterprise mandates', body: 'Wins recurring engagements with anchor Jamaican brands and financial institutions.' },
   { year: '2019', title: 'Catering pillar formalised', body: 'Bespoke catering becomes an in-house discipline. No more sub-contracting the menu.' },
   { year: '2022', title: 'Full-service production', body: 'Stage, booth build and technical production consolidated in-house for zero-handoff delivery.' },
-  { year: '2026', title: 'Ten years, one team', body: 'A decade of delivery for NCB, Wisynco, Scotiabank, Nestlé, LASCO and more. Still owner-operated.' },
+  { year: '2026', title: 'Still one team', body: 'More than a decade of delivery for NCB, Wisynco, Scotiabank, Nestlé, LASCO and more. Still owner-operated.' },
 ] as const;
 
 const APPROACH = [
@@ -52,7 +52,7 @@ export default function AboutPage() {
             as="h1"
             eyebrow="About MEC Inc."
             title="Marketing, Events and Catering, delivered as one integrated craft."
-            intro={`${SITE.legalName} has spent a decade delivering for the brands that set the bar in Jamaican enterprise. We stay small and owner-operated on purpose, so every engagement gets the seniority it was sold on.`}
+            intro={`${SITE.legalName} has spent more than a decade delivering for the brands that set the bar in Jamaican enterprise. We stay small and owner-operated on purpose, so every engagement gets the seniority it was sold on.`}
             tone="paper"
           />
         </Reveal>
@@ -62,7 +62,7 @@ export default function AboutPage() {
         <Reveal>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <h2 className="text-3xl font-semibold tracking-tight md:text-4xl lg:col-span-5">
-              Ten years of delivery, one accountable team.
+              More than a decade of delivery, one accountable team.
             </h2>
             <div className="lg:col-span-7">
               <p className="max-w-2xl text-lg leading-relaxed text-[var(--color-ink)]/75">
@@ -71,7 +71,7 @@ export default function AboutPage() {
                 go wrong. We coordinate the whole delivery under a single producer, so the client
                 brief travels intact from concept to strike.
               </p>
-              <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-[var(--color-line-ink)] pt-6">
+              <dl className="mt-10 grid gap-x-6 gap-y-4 border-t border-[var(--color-line-ink)] pt-6 sm:grid-cols-3">
                 <div>
                   <dt className="meta-label text-[var(--color-ink)]/70">Founded</dt>
                   <dd className="mt-1 text-2xl font-semibold text-[var(--color-sapphire)]">{SITE.founded}</dd>
@@ -92,7 +92,7 @@ export default function AboutPage() {
 
       <Section tone="paper">
         <Reveal>
-          <SectionHeading title="A decade in five moments." />
+          <SectionHeading title="Five moments since 2014." />
         </Reveal>
         {/* One rule with the years hung off it, instead of five bordered cards. */}
         <Reveal stagger>

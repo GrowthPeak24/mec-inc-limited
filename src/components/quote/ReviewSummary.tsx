@@ -58,7 +58,7 @@ export function ReviewSummary() {
       aria-label="Review your brief"
       className="rounded-[var(--radius-md)] border border-[var(--color-line-ink)] bg-[var(--color-paper)] p-5"
     >
-      <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--color-ink)]/70">
+      <h3 className="meta-label text-[var(--color-ink)]/70">
         Review your brief
       </h3>
       <dl className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">

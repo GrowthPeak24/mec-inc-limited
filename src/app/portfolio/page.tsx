@@ -70,6 +70,7 @@ export default async function PortfolioPage({
       </PageHero>
 
       <Section tone="sand">
+        <h2 className="sr-only">{active ? `${active} case studies` : 'All case studies'}</h2>
         {studies.length > 0 ? (
           <PortfolioGrid studies={studies} />
         ) : (
