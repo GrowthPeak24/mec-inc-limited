@@ -19,6 +19,8 @@ export const SelectableCard = forwardRef<HTMLInputElement, Props>(function Selec
       aria-disabled={disabled || undefined}
       className={clsx(
         'group relative flex flex-col rounded-[var(--radius-lg)] border border-[var(--color-line-ink)] bg-[var(--color-paper)] p-4 text-left transition-colors',
+        // The input itself is sr-only, so the card has to carry the focus ring.
+        'has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-[var(--color-sapphire)]',
         'has-[input:checked]:border-[var(--color-ink)] has-[input:checked]:bg-[var(--color-ink)] has-[input:checked]:text-[var(--color-paper)]',
         disabled
           ? 'cursor-not-allowed opacity-50'
@@ -37,7 +39,7 @@ export const SelectableCard = forwardRef<HTMLInputElement, Props>(function Selec
         <span
           aria-hidden
           className={clsx(
-            'mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 border-[var(--color-line-ink)] text-transparent',
+            'mt-0.5 grid h-5 w-5 shrink-0 place-items-center border-2 border-[var(--color-line-field)] text-transparent',
             'group-has-[input:checked]:border-[var(--color-sapphire)] group-has-[input:checked]:bg-[var(--color-sapphire)] group-has-[input:checked]:text-[var(--color-paper)]',
             variant === 'checkbox' ? 'rounded-[6px]' : 'rounded-full',
           )}

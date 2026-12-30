@@ -28,7 +28,10 @@ export default async function ThankYouPage({
 }: {
   searchParams: SearchParams;
 }) {
-  const { name } = await searchParams;
+  const { name, ref } = await searchParams;
+  // Same untrusted query string: only render something shaped like a reference.
+  const reference =
+    typeof ref === 'string' && /^MEC-\d{4}-[A-Z0-9]{8}$/.test(ref) ? ref : null;
   const firstName = sanitiseFirstName(name);
 
   return (
@@ -78,8 +81,20 @@ export default async function ThankYouPage({
             Your proposal brief has been received.
           </p>
 
+          {reference && (
+            <p
+              className="confirm-rise mt-6 text-sm text-[var(--color-ink)]/75"
+              style={{ '--confirm-delay': '190ms' } as React.CSSProperties}
+            >
+              Your reference{' '}
+              <span className="mt-1 block font-mono text-lg font-semibold text-[var(--color-ink)]">
+                {reference}
+              </span>
+            </p>
+          )}
+
           <p
-            className="confirm-rise mx-auto mt-6 max-w-[44ch] text-sm leading-relaxed text-[var(--color-ink)]/55 sm:text-[0.9375rem]"
+            className="confirm-rise mx-auto mt-6 max-w-[44ch] text-sm leading-relaxed text-[var(--color-ink)]/75 sm:text-[0.9375rem]"
             style={{ '--confirm-delay': '220ms' } as React.CSSProperties}
           >
             An MEC Inc Ltd producer will review your requirements and be in touch within one
@@ -87,7 +102,7 @@ export default async function ThankYouPage({
           </p>
 
           <p
-            className="confirm-rise mx-auto mt-3 max-w-[44ch] text-sm leading-relaxed text-[var(--color-ink)]/55 sm:text-[0.9375rem]"
+            className="confirm-rise mx-auto mt-3 max-w-[44ch] text-sm leading-relaxed text-[var(--color-ink)]/75 sm:text-[0.9375rem]"
             style={{ '--confirm-delay': '280ms' } as React.CSSProperties}
           >
             We&rsquo;ll send your tailored proposal from{' '}

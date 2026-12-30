@@ -215,7 +215,8 @@ Buttons, cards and chips are confident and restrained: full pills, quiet hairlin
 - **Matte frame:** hairline mat around a single photograph.
 
 ### Inputs / Fields
-- **Style:** 12px corners, 1px hairline border, paper-white fill, `10px 14px` padding, 14px ink text, ink placeholder at 40%.
+- **Style:** 12px corners, 1px `--color-line-field` border (ink at 55%, because a hairline is too faint to mark a control), paper-white fill, `10px 14px` padding, 16px ink text on phones and 14px from `sm`, ink placeholder at 65%. Shared through `inputCls` in `src/components/ui/Field.tsx`.
+- **Error:** red border via `aria-invalid`, with the message directly below the field.
 - **Focus:** the border shifts to solid ink and the outline is suppressed in favour of that border. Form pages keep the base sapphire ring elsewhere.
 
 ### Navigation

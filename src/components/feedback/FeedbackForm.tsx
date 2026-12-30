@@ -2,10 +2,8 @@
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { submitFeedback } from '@/actions/feedback';
+import { FieldError, focusFirstInvalid, inputCls, invalidProps } from '@/components/ui/Field';
 import { FEEDBACK_SERVICE_AREA_OPTIONS } from '@/lib/schema/feedback';
-
-const inputCls =
-  'w-full rounded-[var(--radius-md)] border border-[var(--color-line-ink)] bg-[var(--color-paper)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink)]/40 focus:border-[var(--color-ink)] focus:outline-none';
 
 type Status =
   | { kind: 'idle' }
@@ -35,6 +33,11 @@ export function FeedbackForm() {
     mountedAtRef.current = Date.now();
   }, []);
 
+  // After a rejected submit, take the user to the first field that failed.
+  useEffect(() => {
+    if (status.kind === 'error') focusFirstInvalid(formRef.current);
+  }, [status]);
+
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -54,7 +57,17 @@ export function FeedbackForm() {
       formStartedAt: mountedAtRef.current,
     };
     startTransition(async () => {
-      const result = await submitFeedback(payload);
+      let result: Awaited<ReturnType<typeof submitFeedback>>;
+      try {
+        result = await submitFeedback(payload);
+      } catch {
+        setStatus({
+          kind: 'error',
+          message:
+            'Your feedback didn\u2019t send. Check your connection and try again.',
+        });
+        return;
+      }
       if (!result.ok) {
         setStatus({
           kind: 'error',
@@ -116,7 +129,7 @@ export function FeedbackForm() {
             return (
               <label
                 key={n}
-                className="cursor-pointer p-1"
+                className="cursor-pointer rounded-lg p-1 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-[var(--color-sapphire)]"
                 onMouseEnter={() => setHoverRating(n)}
               >
                 <input
@@ -128,13 +141,14 @@ export function FeedbackForm() {
                   onChange={() => setRating(n)}
                   required={n === 1}
                   aria-label={`${n} of 5`}
+                  {...invalidProps('rating', fieldErr('rating'))}
                 />
                 <svg
                   width="32"
                   height="32"
                   viewBox="0 0 24 24"
                   fill={filled ? 'var(--color-sapphire)' : 'none'}
-                  stroke={filled ? 'var(--color-sapphire)' : 'var(--color-line-ink)'}
+                  stroke={filled ? 'var(--color-sapphire)' : 'var(--color-line-field)'}
                   strokeWidth="1.6"
                   aria-hidden
                 >
@@ -150,32 +164,27 @@ export function FeedbackForm() {
             {shown ? `${shown} of 5` : 'Tap a star'}
           </span>
         </div>
-        {fieldErr('rating') && (
-          <p role="alert" className="mt-1 text-sm text-red-600">
-            {fieldErr('rating')}
-          </p>
-        )}
+        <FieldError name="rating">{fieldErr('rating')}</FieldError>
       </fieldset>
 
-      <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
-          Your feedback <span className="text-red-600">*</span>
-        </span>
-        <textarea
-          name="message"
-          required
-          rows={6}
-          minLength={10}
-          maxLength={2000}
-          placeholder="What worked, what didn’t, what should we do next time?"
-          className={inputCls}
-        />
-        {fieldErr('message') && (
-          <p role="alert" className="mt-1 text-sm text-red-600">
-            {fieldErr('message')}
-          </p>
-        )}
-      </label>
+      <div>
+        <label className="block">
+          <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
+            Your feedback <span className="text-red-600">*</span>
+          </span>
+          <textarea
+            name="message"
+            required
+            rows={6}
+            minLength={10}
+            maxLength={2000}
+            placeholder="What worked, what didn’t, what should we do next time?"
+            className={inputCls}
+            {...invalidProps('message', fieldErr('message'))}
+          />
+        </label>
+        <FieldError name="message">{fieldErr('message')}</FieldError>
+      </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
@@ -196,22 +205,21 @@ export function FeedbackForm() {
           </span>
           <input name="company" className={inputCls} autoComplete="organization" />
         </label>
-        <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
-            Email
-          </span>
-          <input
-            name="email"
-            type="email"
-            className={inputCls}
-            autoComplete="email"
-          />
-          {fieldErr('email') && (
-            <p role="alert" className="mt-1 text-sm text-red-600">
-              {fieldErr('email')}
-            </p>
-          )}
-        </label>
+        <div>
+          <label className="block">
+            <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
+              Email
+            </span>
+            <input
+              name="email"
+              type="email"
+              className={inputCls}
+              autoComplete="email"
+              {...invalidProps('email', fieldErr('email'))}
+            />
+          </label>
+          <FieldError name="email">{fieldErr('email')}</FieldError>
+        </div>
       </div>
 
       <label className="block">
@@ -251,18 +259,22 @@ export function FeedbackForm() {
         </span>
       </label>
 
-      <label className="flex items-start gap-3">
-        <input
-          type="checkbox"
-          name="consent"
-          required
-          className="mt-0.5 h-4 w-4 rounded border-[var(--color-line-ink)]"
-        />
-        <span className="text-sm text-[var(--color-ink)]">
-          I consent to MEC Inc. contacting me about this feedback.{' '}
-          <span className="text-red-600">*</span>
-        </span>
-      </label>
+      <div>
+        <label className="flex items-start gap-3">
+          <input
+            type="checkbox"
+            name="consent"
+            required
+            className="mt-0.5 h-4 w-4 rounded border-[var(--color-line-ink)]"
+            {...invalidProps('consent', fieldErr('consent'))}
+          />
+          <span className="text-sm text-[var(--color-ink)]">
+            I consent to MEC Inc. contacting me about this feedback.{' '}
+            <span className="text-red-600">*</span>
+          </span>
+        </label>
+        <FieldError name="consent">{fieldErr('consent')}</FieldError>
+      </div>
 
       {status.kind === 'error' && (
         <p

@@ -57,12 +57,18 @@ export async function submitQuote(
   source: 'quote' | 'contact' = 'quote',
 ): Promise<SubmitResult> {
   const parsed = quoteSchema.safeParse(raw);
-  if (!parsed.success) {
-    return {
-      ok: false,
-      error: 'Please correct the highlighted fields.',
-      fieldErrors: parsed.error.flatten().fieldErrors as Record<string, string[]>,
-    };
+  const fieldErrors: Record<string, string[]> = parsed.success
+    ? {}
+    : (parsed.error.flatten().fieldErrors as Record<string, string[]>);
+  // `notes` is optional in the wizard but is the whole point of a contact message.
+  if (source === 'contact') {
+    const notes = (raw as { notes?: unknown } | null)?.notes;
+    if (typeof notes !== 'string' || !notes.trim()) {
+      fieldErrors.notes = ['Tell us how we can help'];
+    }
+  }
+  if (!parsed.success || Object.keys(fieldErrors).length > 0) {
+    return { ok: false, error: 'Please correct the highlighted fields.', fieldErrors };
   }
   const data: QuoteInput = parsed.data;
 

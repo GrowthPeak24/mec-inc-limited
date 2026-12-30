@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { useFormContext } from 'react-hook-form';
 import type { QuoteInput } from '@/lib/schema/quote';
 import { SERVICE_OPTIONS } from '@/content/quote-options';
+import { FieldError, invalidProps } from '@/components/ui/Field';
 import { SelectableCard } from './SelectableCard';
 
 export function Step1Service() {
@@ -10,6 +11,7 @@ export function Step1Service() {
     register,
     watch,
     setValue,
+    trigger,
     formState: { errors },
   } = useFormContext<QuoteInput>();
   const selected = watch('services') ?? [];
@@ -61,15 +63,16 @@ export function Step1Service() {
               variant="checkbox"
               value={opt.value}
               label={opt.label}
-              {...register('services')}
+              {...register('services', {
+                onChange: () => {
+                  if (errors.services) void trigger('services');
+                },
+              })}
+              {...invalidProps('services', errors.services?.message)}
             />
           ))}
         </div>
-        {errors.services && (
-          <p className="mt-2 text-sm text-red-600" role="alert">
-            {errors.services.message as string}
-          </p>
-        )}
+        <FieldError name="services">{errors.services?.message}</FieldError>
       </fieldset>
 
       <fieldset>
@@ -88,6 +91,10 @@ export function Step1Service() {
                 hint={disabled ? 'Select above first' : undefined}
                 disabled={disabled}
                 {...register('primaryService')}
+                {...invalidProps(
+                  'primaryService',
+                  canPickPrimary ? errors.primaryService?.message : undefined,
+                )}
               />
             );
           })}
@@ -97,10 +104,8 @@ export function Step1Service() {
             Choose one or more services above to enable primary selection.
           </p>
         )}
-        {errors.primaryService && (
-          <p className="mt-2 text-sm text-red-600" role="alert">
-            {errors.primaryService.message as string}
-          </p>
+        {canPickPrimary && (
+          <FieldError name="primaryService">{errors.primaryService?.message}</FieldError>
         )}
       </fieldset>
     </div>

@@ -77,6 +77,12 @@ Server Action pipeline: zod parse → honeypot (`website` field non-empty → fa
 
 **Sticky error-banner gotcha:** `QuoteBuilder.tsx` keeps an aggregated `submitError` banner ("Please fix: …") set by a failed `handleNext`/submit. It is separate from RHF's per-field errors (which self-clear on blur), so it MUST be cleared on any edit via a `methods.watch(() => setSubmitError(null))` subscription. Without it the banner lingers after the user has already corrected the fields, reading as a false "still broken". Do NOT remove that watch effect.
 
+**Cross-field rules live on small schemas, not on the composed one.** Zod skips a `superRefine` when its own object has any invalid field, so rules on the whole `quoteSchema` stayed silent until every step-4 field was valid, and steps 2 and 3 let incomplete answers through. Each rule (`primaryRule`, `dateRule`, `cateringRule`) sits on a schema holding only the fields it reads and is joined with `.and()`. Do not merge them back. When a rule spans two inputs, the other input's `onChange` must re-`trigger` the errored field (see `recheckDate`, `recheckCatering`).
+
+**Quote draft keeps its original `formStartedAt`.** `QuoteBuilder` saves step and values to `sessionStorage` (`mec-quote-draft`), minus consent and the honeypot, and clears it on success. Restoring must not reset `formStartedAt`: a fresh value makes a quick submit after a reload fail the 4s dwell check, which drops the lead while reporting success.
+
+**Form fields share `src/components/ui/Field.tsx`** (`inputCls`, `invalidProps`, `FieldError`, `focusFirstInvalid`). A new field needs both `invalidProps` and `FieldError`, or it gets no red border and focus skips it. Control outlines use `--color-line-field` (3:1), not the `--color-line-ink` hairline. `DesignUploadField` imports the Supabase client dynamically to keep supabase-js out of the initial `/quote` bundle; do not make it static.
+
 `ContactForm` posts through the **same** Server Action with `source='contact'` — the schema tolerates the reduced contact-form payload by defaulting `services=['strategic-marketing']` and `dateFlexible=true`.
 
 ### Feedback capture (`/feedback`)

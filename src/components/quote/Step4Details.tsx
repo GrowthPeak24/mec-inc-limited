@@ -2,10 +2,8 @@
 import { useFormContext } from 'react-hook-form';
 import type { QuoteInput } from '@/lib/schema/quote';
 import { HEAR_ABOUT_OPTIONS } from '@/content/quote-options';
+import { FieldError, inputCls, invalidProps } from '@/components/ui/Field';
 import { ReviewSummary } from './ReviewSummary';
-
-const inputCls =
-  'w-full rounded-[var(--radius-md)] border border-[var(--color-line-ink)] bg-[var(--color-paper)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink)]/40 focus:border-[var(--color-ink)] focus:outline-none';
 
 /** Coerce `<option value="">` placeholder to `undefined` so
  *  `z.enum(...).optional()` accepts an unset field. */
@@ -32,29 +30,39 @@ export function Step4Details() {
       </header>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
-            Company / organisation <span className="text-red-600">*</span>
-          </span>
-          <input type="text" autoComplete="organization" className={inputCls} {...register('company')} />
-          {errors.company && (
-            <span className="mt-1 block text-sm text-red-600" role="alert">
-              {errors.company.message as string}
+        <div>
+          <label className="block">
+            <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
+              Company / organisation <span className="text-red-600">*</span>
             </span>
-          )}
-        </label>
+            <input
+              type="text"
+              autoComplete="organization"
+              aria-required
+              className={inputCls}
+              {...register('company')}
+              {...invalidProps('company', errors.company?.message)}
+            />
+          </label>
+          <FieldError name="company">{errors.company?.message}</FieldError>
+        </div>
 
-        <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
-            Your name <span className="text-red-600">*</span>
-          </span>
-          <input type="text" autoComplete="name" className={inputCls} {...register('contactName')} />
-          {errors.contactName && (
-            <span className="mt-1 block text-sm text-red-600" role="alert">
-              {errors.contactName.message as string}
+        <div>
+          <label className="block">
+            <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
+              Your name <span className="text-red-600">*</span>
             </span>
-          )}
-        </label>
+            <input
+              type="text"
+              autoComplete="name"
+              aria-required
+              className={inputCls}
+              {...register('contactName')}
+              {...invalidProps('contactName', errors.contactName?.message)}
+            />
+          </label>
+          <FieldError name="contactName">{errors.contactName?.message}</FieldError>
+        </div>
 
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
@@ -63,17 +71,22 @@ export function Step4Details() {
           <input type="text" autoComplete="organization-title" className={inputCls} {...register('role')} />
         </label>
 
-        <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
-            Work email <span className="text-red-600">*</span>
-          </span>
-          <input type="email" autoComplete="email" className={inputCls} {...register('email')} />
-          {errors.email && (
-            <span className="mt-1 block text-sm text-red-600" role="alert">
-              {errors.email.message as string}
+        <div>
+          <label className="block">
+            <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
+              Work email <span className="text-red-600">*</span>
             </span>
-          )}
-        </label>
+            <input
+              type="email"
+              autoComplete="email"
+              aria-required
+              className={inputCls}
+              {...register('email')}
+              {...invalidProps('email', errors.email?.message)}
+            />
+          </label>
+          <FieldError name="email">{errors.email?.message}</FieldError>
+        </div>
 
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
@@ -112,26 +125,31 @@ export function Step4Details() {
 
       <ReviewSummary />
 
-      <label className="flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--color-line-ink)] bg-[var(--color-sand)] p-4">
-        <input
-          type="checkbox"
-          className="mt-0.5 h-4 w-4 rounded border-[var(--color-line-ink)] text-[var(--color-ink)]"
-          {...register('consent')}
-        />
-        <span className="text-sm text-[var(--color-ink)]">
-          I consent to MEC Inc. contacting me about this enquiry and handling my
-          details per the{' '}
-          <a href="/privacy" className="underline underline-offset-2">
-            privacy notice
-          </a>
-          . <span className="text-red-600">*</span>
-        </span>
-      </label>
-      {errors.consent && (
-        <p className="-mt-4 text-sm text-red-600" role="alert">
-          {errors.consent.message as string}
-        </p>
-      )}
+      <div>
+        <label className="flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--color-line-ink)] bg-[var(--color-sand)] p-4">
+          <input
+            type="checkbox"
+            className="mt-0.5 h-4 w-4 rounded border-[var(--color-line-ink)] text-[var(--color-ink)]"
+            aria-required
+            {...register('consent')}
+            {...invalidProps('consent', errors.consent?.message)}
+          />
+          <span className="text-sm text-[var(--color-ink)]">
+            I consent to MEC Inc. contacting me about this enquiry and handling my
+            details per the{' '}
+            <a
+              href="/privacy"
+              target="_blank"
+              rel="noopener"
+              className="underline underline-offset-2"
+            >
+              privacy notice<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            . <span className="text-red-600">*</span>
+          </span>
+        </label>
+        <FieldError name="consent">{errors.consent?.message}</FieldError>
+      </div>
     </div>
   );
 }

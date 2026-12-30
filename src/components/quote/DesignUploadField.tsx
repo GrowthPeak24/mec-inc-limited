@@ -2,7 +2,6 @@
 import { useRef, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import type { QuoteInput } from '@/lib/schema/quote';
-import { supabaseAnon } from '@/lib/supabase/anon';
 
 const BUCKET = 'design-uploads';
 const MAX_BYTES = 10 * 1024 * 1024; // 10 MiB
@@ -51,6 +50,9 @@ export function DesignUploadField() {
     setStatus({ kind: 'uploading', name: file.name });
 
     try {
+      // Loaded on first upload: supabase-js roughly doubled this page's script,
+      // and most briefs attach no file.
+      const { supabaseAnon } = await import('@/lib/supabase/anon');
       const supabase = supabaseAnon();
       const ext = file.name.includes('.') ? file.name.split('.').pop() : 'bin';
       const year = new Date().getUTCFullYear();
@@ -109,8 +111,8 @@ export function DesignUploadField() {
 
   return (
     <div className="block">
-      <p className="mb-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-ink)]/70">
-        Design upload <span className="text-[var(--color-ink)]/50">(optional)</span>
+      <p id="design-upload-label" className="mb-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-ink)]/70">
+        Design upload <span className="text-[var(--color-ink)]/70">(optional)</span>
       </p>
       <p className="mb-3 text-sm text-[var(--color-ink)]/70">
         Upload photos or reference images of your design idea.
@@ -121,6 +123,8 @@ export function DesignUploadField() {
           <input
             ref={inputRef}
             type="file"
+            aria-labelledby="design-upload-label"
+            aria-describedby="design-upload-hint"
             accept={ALLOWED_EXT_HINT}
             onChange={(e) => {
               const f = e.currentTarget.files?.[0];
@@ -131,7 +135,7 @@ export function DesignUploadField() {
           />
         </div>
 
-        <p className="text-xs text-[var(--color-ink)]/60">
+        <p id="design-upload-hint" className="text-xs text-[var(--color-ink)]/70">
           PNG, JPG, WEBP or PDF &middot; up to 10&nbsp;MB.
         </p>
 

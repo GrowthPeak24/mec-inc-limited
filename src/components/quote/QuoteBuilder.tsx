@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { FormProvider, useForm } from 'react-hook-form';
+import { FormProvider, useForm, type DefaultValues } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { z } from 'zod';
 import { quoteSchema, STEP_FIELDS, type QuoteInput } from '@/lib/schema/quote';
@@ -11,6 +11,7 @@ import { quoteSchema, STEP_FIELDS, type QuoteInput } from '@/lib/schema/quote';
  *  *output* shape. Split them explicitly. */
 type QuoteFormInput = z.input<typeof quoteSchema>;
 import { submitQuote } from '@/actions/quote';
+import { focusFirstInvalid, prefersReducedMotion } from '@/components/ui/Field';
 import { StepProgress } from './StepProgress';
 import { StepNav } from './StepNav';
 import { Step1Service } from './Step1Service';
@@ -26,56 +27,159 @@ const STEP_TITLES: Record<Step, string> = {
   4: 'Step 4 of 4: Your details',
 };
 
+/** Names used in the summary banner; must match the on-screen labels. */
+const FIELD_LABELS: Partial<Record<string, string>> = {
+  services: 'Services required',
+  primaryService: 'Primary need',
+  eventDate: 'Preferred date',
+  cateringStyle: 'Catering style',
+  company: 'Company / organisation',
+  contactName: 'Your name',
+  email: 'Work email',
+  consent: 'Consent',
+};
+
+function errorSummary(fields: readonly string[]) {
+  // With no service picked the primary need can't be answered yet, so asking
+  // for it as well would only confuse.
+  const relevant = fields.filter(
+    (f) => !(f === 'primaryService' && fields.includes('services')),
+  );
+  const labels = relevant.map((f) => FIELD_LABELS[f]).filter(Boolean);
+  return labels.length
+    ? `Please check: ${labels.join(', ')}.`
+    : 'Please check the highlighted fields before continuing.';
+}
+
+const DEFAULT_VALUES: DefaultValues<QuoteFormInput> = {
+  services: [],
+  productionNeeds: [],
+  dateFlexible: false,
+  cateringRequired: false,
+  consent: undefined,
+  website: '',
+};
+
+/** The draft lives in sessionStorage: it survives a reload or a detour to
+ *  another page, and is gone when the tab closes, so contact details don't
+ *  linger on a shared computer. */
+const DRAFT_KEY = 'mec-quote-draft';
+
+function readDraft(): { step: Step; values: Partial<QuoteFormInput> } | null {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw) as { step?: unknown; values?: unknown };
+    if (typeof d.values !== 'object' || d.values === null) return null;
+    const step = [1, 2, 3, 4].includes(d.step as number) ? (d.step as Step) : 1;
+    return { step, values: d.values as Partial<QuoteFormInput> };
+  } catch {
+    return null;
+  }
+}
+
+function writeDraft(step: Step, values: QuoteFormInput) {
+  try {
+    // Consent has to be given afresh each time, and the honeypot is not an answer.
+    sessionStorage.setItem(
+      DRAFT_KEY,
+      JSON.stringify({ step, values: { ...values, consent: undefined, website: '' } }),
+    );
+  } catch {
+    // Storage blocked or full: the form still works, just without a draft.
+  }
+}
+
+function clearDraft() {
+  try {
+    sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    // Nothing to clear if storage is blocked.
+  }
+}
+
 export function QuoteBuilder() {
   const router = useRouter();
   const [step, setStep] = useState<Step>(1);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const topRef = useRef<HTMLDivElement | null>(null);
   const headingRef = useRef<HTMLDivElement | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
   const mountedAtRef = useRef<number>(Date.now());
+  const stepRef = useRef<Step>(1);
+  /** True only when the user changed step, so the first paint never scrolls. */
+  const stepMovedRef = useRef(false);
 
   const methods = useForm<QuoteFormInput, unknown, QuoteInput>({
     resolver: zodResolver(quoteSchema),
-    mode: 'onBlur',
-    shouldFocusError: true,
-    defaultValues: {
-      services: [],
-      productionNeeds: [],
-      dateFlexible: false,
-      cateringRequired: false,
-      consent: undefined as unknown as true,
-      website: '',
-    },
+    mode: 'onTouched',
+    // focusFirstInvalid does this instead, clear of the sticky header.
+    shouldFocusError: false,
+    defaultValues: DEFAULT_VALUES,
   });
 
-  // Persist mount time into the form payload so the Server Action can
-  // enforce the dwell-time check.
+  // Restore a draft, and put the start time into the payload for the Server
+  // Action's dwell-time check. A draft keeps its ORIGINAL start time: a fresh one
+  // would make a quick submit after a reload look like a bot, and the action
+  // drops those silently while reporting success.
   useEffect(() => {
-    methods.setValue('formStartedAt', mountedAtRef.current, {
-      shouldValidate: false,
-    });
+    const draft = readDraft();
+    if (draft) {
+      stepRef.current = draft.step;
+      methods.reset({
+        ...DEFAULT_VALUES,
+        formStartedAt: mountedAtRef.current,
+        ...draft.values,
+      });
+      setStep(draft.step);
+    } else {
+      methods.setValue('formStartedAt', mountedAtRef.current, {
+        shouldValidate: false,
+      });
+    }
   }, [methods]);
 
-  // Clear the aggregated error banner the moment the user edits anything —
-  // otherwise a stale "Please fix: …" from a prior submit/next attempt keeps
-  // showing after the offending fields have already been corrected.
+  // On any edit: save the draft, and clear the aggregated error banner, which
+  // would otherwise linger after the fields have been corrected.
   useEffect(() => {
-    const sub = methods.watch(() => setSubmitError(null));
+    const sub = methods.watch(() => {
+      setSubmitError(null);
+      writeDraft(stepRef.current, methods.getValues());
+    });
     return () => sub.unsubscribe();
   }, [methods]);
 
-  // On step change, bring the top of the new step into view (above the
-  // sticky header) so the user starts reading from the top — then move
-  // focus to the heading for screen-reader / keyboard users.
+  // When the user changes step, bring the progress bar and the top of the new
+  // step into view below the sticky header, then move focus to the step for
+  // screen-reader and keyboard users.
   useEffect(() => {
+    if (!stepMovedRef.current) return;
+    stepMovedRef.current = false;
     requestAnimationFrame(() => {
-      const el = headingRef.current;
-      if (!el) return;
-      const y = el.getBoundingClientRect().top + window.scrollY - 96;
-      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-      el.focus({ preventScroll: true });
+      const top = topRef.current;
+      if (!top) return;
+      const y = top.getBoundingClientRect().top + window.scrollY - 104;
+      window.scrollTo({
+        top: Math.max(0, y),
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      });
+      headingRef.current?.focus({ preventScroll: true });
     });
   }, [step]);
+
+  function goTo(next: Step) {
+    if (next === stepRef.current) return;
+    stepRef.current = next;
+    stepMovedRef.current = true;
+    setStep(next);
+    writeDraft(next, methods.getValues());
+  }
+
+  /** Focus the first failing field once React has painted the errors. */
+  function revealErrors() {
+    requestAnimationFrame(() => focusFirstInvalid(formRef.current));
+  }
 
   async function handleNext() {
     setSubmitError(null);
@@ -83,25 +187,16 @@ export function QuoteBuilder() {
     const ok = await methods.trigger(fields);
     if (!ok) {
       // Never fail silently — surface which fields are blocking the advance.
-      const bad = fields.filter((f) => methods.getFieldState(f).invalid);
-      setSubmitError(
-        bad.length
-          ? `Please fix: ${bad
-              .map((k) => {
-                const msg = methods.getFieldState(k).error?.message;
-                return msg ? `${String(k)}: ${msg}` : String(k);
-              })
-              .join('; ')}`
-          : 'Please complete the highlighted fields before continuing.',
-      );
+      setSubmitError(errorSummary(fields.filter((f) => methods.getFieldState(f).invalid)));
+      revealErrors();
       return;
     }
-    setStep((s) => Math.min(4, s + 1) as Step);
+    goTo(Math.min(4, step + 1) as Step);
   }
 
   function handleBack() {
     setSubmitError(null);
-    setStep((s) => Math.max(1, s - 1) as Step);
+    goTo(Math.max(1, step - 1) as Step);
   }
 
   const onSubmit = methods.handleSubmit(
@@ -123,8 +218,10 @@ export function QuoteBuilder() {
                 }
               }
             }
+            revealErrors();
             return;
           }
+          clearDraft();
           // First name only — the confirmation page greets the lead by name.
           const firstName = data.contactName.trim().split(/\s+/)[0] ?? '';
           router.push(
@@ -144,27 +241,15 @@ export function QuoteBuilder() {
       const stepWithError = ([1, 2, 3, 4] as const).find((s) =>
         (STEP_FIELDS[s] as readonly string[]).some((f) => bad.includes(f)),
       );
-      if (stepWithError && stepWithError !== step) setStep(stepWithError);
-      const badList = bad
-        .map((k) => {
-          const e = (errors as Record<string, { message?: string }>)[k];
-          return e?.message ? `${k}: ${e.message}` : k;
-        })
-        .join('; ');
-      setSubmitError(
-        `Please fix: ${badList}`,
-      );
-      // Scroll first invalid field into view after RHF paints the errors.
-      requestAnimationFrame(() => {
-        const first = document.querySelector<HTMLElement>('[aria-invalid="true"]');
-        first?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
+      setSubmitError(errorSummary(bad));
+      if (stepWithError && stepWithError !== step) goTo(stepWithError);
+      else revealErrors();
     },
   );
 
   return (
     <FormProvider {...methods}>
-      <div className="mx-auto max-w-3xl">
+      <div ref={topRef} className="mx-auto max-w-3xl">
         <StepProgress current={step} />
         {/* Screen-reader live announcement of the current step. */}
         <div className="sr-only" role="status" aria-live="polite">
@@ -172,6 +257,7 @@ export function QuoteBuilder() {
         </div>
 
         <form
+          ref={formRef}
           onSubmit={onSubmit}
           noValidate
           className="mt-8 rounded-[var(--radius-lg)] border border-[var(--color-line-ink)] bg-[var(--color-sand)] p-6 shadow-sm md:p-10"

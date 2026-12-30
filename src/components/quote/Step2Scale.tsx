@@ -7,12 +7,8 @@ import {
   BUDGET_BAND_OPTIONS,
   PRODUCTION_NEEDS_OPTIONS,
 } from '@/content/quote-options';
+import { FieldError, inputCls, invalidProps } from '@/components/ui/Field';
 import { SelectableCard } from './SelectableCard';
-
-const inputCls =
-  'w-full rounded-[var(--radius-md)] border border-[var(--color-line-ink)] bg-[var(--color-paper)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink)]/40 focus:border-[var(--color-ink)] focus:outline-none';
-
-const selectCls = inputCls;
 
 /** Coerce the `<option value="">Select…</option>` placeholder to `undefined`
  *  so `z.enum(...).optional()` accepts an unset field (it rejects `""`). */
@@ -21,8 +17,15 @@ const emptyToUndef = { setValueAs: (v: unknown) => (v === '' ? undefined : v) };
 export function Step2Scale() {
   const {
     register,
+    trigger,
     formState: { errors },
   } = useFormContext<QuoteInput>();
+
+  // Date and "flexible" answer the same question, so changing either one
+  // has to clear a date error that is already showing.
+  const recheckDate = () => {
+    if (errors.eventDate) void trigger('eventDate');
+  };
 
   return (
     <div className="space-y-8">
@@ -43,7 +46,7 @@ export function Step2Scale() {
           <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
             Event type
           </span>
-          <select className={selectCls} {...register('eventType', emptyToUndef)}>
+          <select className={inputCls} {...register('eventType', emptyToUndef)}>
             <option value="">Select&hellip;</option>
             {EVENT_TYPE_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -57,7 +60,7 @@ export function Step2Scale() {
           <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
             Expected attendees
           </span>
-          <select className={selectCls} {...register('attendeeCount', emptyToUndef)}>
+          <select className={inputCls} {...register('attendeeCount', emptyToUndef)}>
             <option value="">Select&hellip;</option>
             {ATTENDEE_BAND_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -67,23 +70,26 @@ export function Step2Scale() {
           </select>
         </label>
 
-        <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
-            Preferred date
-          </span>
-          <input type="date" className={inputCls} {...register('eventDate')} />
-          {errors.eventDate && (
-            <span className="mt-1 block text-sm text-red-600" role="alert">
-              {errors.eventDate.message as string}
+        <div>
+          <label className="block">
+            <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
+              Preferred date
             </span>
-          )}
-        </label>
+            <input
+              type="date"
+              className={inputCls}
+              {...register('eventDate', { onChange: recheckDate })}
+              {...invalidProps('eventDate', errors.eventDate?.message)}
+            />
+          </label>
+          <FieldError name="eventDate">{errors.eventDate?.message}</FieldError>
+        </div>
 
-        <label className="flex items-center gap-2 pt-7">
+        <label className="flex min-h-11 items-center gap-2 self-start sm:mt-6">
           <input
             type="checkbox"
             className="h-4 w-4 rounded border-[var(--color-line-ink)] text-[var(--color-ink)]"
-            {...register('dateFlexible')}
+            {...register('dateFlexible', { onChange: recheckDate })}
           />
           <span className="text-sm text-[var(--color-ink)]">Date is flexible</span>
         </label>
@@ -104,7 +110,7 @@ export function Step2Scale() {
           <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
             Budget band (JMD / USD)
           </span>
-          <select className={selectCls} {...register('budgetBand', emptyToUndef)}>
+          <select className={inputCls} {...register('budgetBand', emptyToUndef)}>
             <option value="">Select&hellip;</option>
             {BUDGET_BAND_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>

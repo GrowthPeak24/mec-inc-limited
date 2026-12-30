@@ -7,7 +7,7 @@ export function StepProgress({ current }: { current: 1 | 2 | 3 | 4 }) {
   return (
     <ol
       className="flex items-center gap-3 md:gap-4"
-      aria-label="Quote Builder progress"
+      aria-label="Proposal request progress"
     >
       {STEP_LABELS.map((label, i) => {
         const step = (i + 1) as 1 | 2 | 3 | 4;
@@ -26,7 +26,7 @@ export function StepProgress({ current }: { current: 1 | 2 | 3 | 4 }) {
                   ? 'bg-[var(--color-sapphire)] text-[var(--color-paper)]'
                   : active
                     ? 'bg-[var(--color-ink)] text-[var(--color-paper)]'
-                    : 'bg-[var(--color-sand-2)] text-[var(--color-ink)]/50',
+                    : 'bg-[var(--color-sand-2)] text-[var(--color-ink)]/75',
               )}
             >
               {done ? (

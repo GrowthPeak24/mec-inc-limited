@@ -22,7 +22,9 @@ export const step1Schema = z.object({
   services: z
     .array(z.enum(values(SERVICE_OPTIONS)))
     .min(1, 'Pick at least one service'),
-  primaryService: z.enum(values(SERVICE_OPTIONS)),
+  primaryService: z.enum(values(SERVICE_OPTIONS), {
+    message: 'Choose your primary need',
+  }),
 });
 
 export const step2Schema = z.object({
@@ -81,47 +83,64 @@ export const step4Schema = z.object({
   formStartedAt: z.number().int().nonnegative().optional(),
 });
 
-// Composed schema — shared by the wizard client-side and the Server Action.
+// Cross-field rules ----------------------------------------------------------
+//
+// Each rule sits on a small schema holding only the fields it reads. Zod skips a
+// `superRefine` when its own object has any invalid field, so rules placed on the
+// composed schema stayed silent until every step-4 field was valid: steps 2 and 3
+// let incomplete answers through and the final submit rejected them.
 
-export const quoteSchema = step1Schema
-  .and(step2Schema)
-  .and(step3Schema)
-  .and(step4Schema)
+const primaryRule = step1Schema.superRefine((data, ctx) => {
+  if (!data.services.includes(data.primaryService)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['primaryService'],
+      message: 'Primary service must be one of your selected services',
+    });
+  }
+});
+
+// Blank event date needs a "flexible" flag.
+const dateRule = step2Schema
+  .pick({ eventDate: true, dateFlexible: true })
   .superRefine((data, ctx) => {
-    // Primary must be one of the chosen services.
-    if (!data.services.includes(data.primaryService)) {
+    if (!data.eventDate && !data.dateFlexible) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        path: ['primaryService'],
-        message: 'Primary service must be one of your selected services',
+        path: ['eventDate'],
+        message: 'Pick a date, or tick \u201cDate is flexible\u201d',
       });
     }
-    // Catering-only selection auto-implies catering + style.
+  });
+
+// A catering-only brief implies catering, so it needs a style too.
+const cateringRule = z
+  .object({
+    services: step1Schema.shape.services,
+    cateringRequired: step3Schema.shape.cateringRequired,
+    cateringStyle: step3Schema.shape.cateringStyle,
+  })
+  .superRefine((data, ctx) => {
     const onlyCatering =
       data.services.length === 1 && data.services[0] === 'bespoke-catering';
-    if (onlyCatering && !data.cateringStyle) {
+    if ((onlyCatering || data.cateringRequired) && !data.cateringStyle) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['cateringStyle'],
         message: 'Pick a catering style so we can scope the menu',
       });
     }
-    if (data.cateringRequired && !data.cateringStyle) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ['cateringStyle'],
-        message: 'Pick a catering style',
-      });
-    }
-    // Blank event date needs a "flexible" flag.
-    if ((!data.eventDate || data.eventDate === '') && !data.dateFlexible) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ['eventDate'],
-        message: 'Pick a date or tick "date is flexible"',
-      });
-    }
   });
+
+// Composed schema — shared by the wizard client-side and the Server Action.
+
+export const quoteSchema = step1Schema
+  .and(step2Schema)
+  .and(step3Schema)
+  .and(step4Schema)
+  .and(primaryRule)
+  .and(dateRule)
+  .and(cateringRule);
 
 export type QuoteInput = z.infer<typeof quoteSchema>;
 

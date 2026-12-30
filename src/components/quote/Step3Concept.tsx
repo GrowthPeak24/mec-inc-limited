@@ -3,19 +3,22 @@ import { useEffect } from 'react';
 import { useFormContext } from 'react-hook-form';
 import type { QuoteInput } from '@/lib/schema/quote';
 import { THEME_OPTIONS, CATERING_STYLE_OPTIONS } from '@/content/quote-options';
+import { FieldError, inputCls, invalidProps } from '@/components/ui/Field';
 import { SelectableCard } from './SelectableCard';
 import { DesignUploadField } from './DesignUploadField';
-
-const textareaCls =
-  'w-full rounded-[var(--radius-md)] border border-[var(--color-line-ink)] bg-[var(--color-paper)] px-3.5 py-2.5 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink)]/40 focus:border-[var(--color-ink)] focus:outline-none';
 
 export function Step3Concept() {
   const {
     register,
     watch,
     setValue,
+    trigger,
     formState: { errors },
   } = useFormContext<QuoteInput>();
+
+  const recheckCatering = () => {
+    if (errors.cateringStyle) void trigger('cateringStyle');
+  };
 
   const services = watch('services') ?? [];
   const cateringRequired = watch('cateringRequired');
@@ -67,7 +70,7 @@ export function Step3Concept() {
           <input
             type="checkbox"
             className="mt-0.5 h-4 w-4 rounded border-[var(--color-line-ink)] text-[var(--color-ink)]"
-            {...register('cateringRequired')}
+            {...register('cateringRequired', { onChange: recheckCatering })}
             disabled={onlyCatering}
           />
           <span>
@@ -94,41 +97,38 @@ export function Step3Concept() {
                   variant="radio"
                   value={opt.value}
                   label={opt.label}
-                  {...register('cateringStyle')}
+                  {...register('cateringStyle', { onChange: recheckCatering })}
+                  {...invalidProps('cateringStyle', errors.cateringStyle?.message)}
                 />
               ))}
             </div>
-            {errors.cateringStyle && (
-              <p className="mt-2 text-sm text-red-600" role="alert">
-                {errors.cateringStyle.message as string}
-              </p>
-            )}
+            <FieldError name="cateringStyle">{errors.cateringStyle?.message}</FieldError>
           </fieldset>
         )}
       </div>
 
       <label className="block">
         <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
-          What does success look like? <span className="text-[var(--color-ink)]/50">(optional)</span>
+          What does success look like? <span className="text-[var(--color-ink)]/70">(optional)</span>
         </span>
         <textarea
           rows={3}
           maxLength={600}
           placeholder="e.g. reposition brand for younger audience; 800 qualified attendees; press coverage in 3 outlets"
-          className={textareaCls}
+          className={inputCls}
           {...register('objectives')}
         />
       </label>
 
       <label className="block">
         <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
-          Anything else we should know? <span className="text-[var(--color-ink)]/50">(optional)</span>
+          Anything else we should know? <span className="text-[var(--color-ink)]/70">(optional)</span>
         </span>
         <textarea
           rows={4}
           maxLength={1200}
           placeholder="Constraints, VIP considerations, prior partners, references&hellip;"
-          className={textareaCls}
+          className={inputCls}
           {...register('notes')}
         />
       </label>
