@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         <h1 className="mt-3 font-[var(--font-display)] text-3xl font-semibold text-[var(--color-ink)] md:text-4xl">
           Privacy notice
         </h1>
-        <p className="mt-2 text-sm text-[var(--color-ink)]/70">Last updated: August 2026</p>
+        <p className="mt-2 text-sm text-[var(--color-ink)]/70">Last updated: December 2026</p>
 
         <h2 className="mt-10 text-lg font-semibold text-[var(--color-ink)]">What we collect</h2>
         <p>
@@ -31,17 +31,30 @@ export default function PrivacyPage() {
           salted, one-way hash of your IP address for spam and rate-limiting
           purposes. We do not retain the raw IP.
         </p>
+        <p>
+          The feedback form collects your rating and comments, plus your name, role,
+          company and email if you choose to give them. We only quote you publicly if
+          you tick the box that allows it.
+        </p>
+
+        <h2 className="mt-10 text-lg font-semibold text-[var(--color-ink)]">Files you upload</h2>
+        <p>
+          The proposal request lets you attach a design reference. The file is stored
+          online at a web address that is hard to guess but not password protected, so
+          anyone who has the link can open it. Please don&rsquo;t upload confidential
+          material. You can ask us to delete a file at any time.
+        </p>
 
         <h2 className="mt-10 text-lg font-semibold text-[var(--color-ink)]">How we use it</h2>
         <p>
-          Solely to respond to your enquiry, scope your brief, and follow up on
-          related opportunities you&rsquo;ve expressed interest in. We do not sell,
+          Solely to respond to your enquiry or feedback, scope your brief, and follow
+          up on related opportunities you&rsquo;ve expressed interest in. We do not sell,
           rent, or share your details with third parties for marketing.
         </p>
 
         <h2 className="mt-10 text-lg font-semibold text-[var(--color-ink)]">Retention</h2>
         <p>
-          Enquiries are retained for up to 36 months so we can maintain project
+          Enquiries and feedback are retained for up to 36 months so we can maintain project
           continuity for repeat clients. You may request deletion at any time by
           emailing{' '}
           <a href={`mailto:${SITE.email}`} className="underline">

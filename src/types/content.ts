@@ -49,6 +49,9 @@ export interface CaseStudy {
   /** Co-executing partners (JCF, MOEY, ministries, sponsors). */
   partners?: readonly string[];
   hero: MediaRef;
+  /** Set when no hero source wider than about 900px exists. The photo then sits
+   *  at the right on wide screens instead of stretching across the page. */
+  heroIsSmall?: true;
   gallery: readonly MediaRef[];
   /** True → surfaces on the home page's FeaturedCaseStudies grid. */
   featured: boolean;
@@ -78,6 +81,8 @@ export interface ServiceCategory {
     items: readonly string[];
   }[];
   faqs: readonly { q: string; a: string }[];
+  /** Heading above the gallery. Name what the photos actually show. */
+  galleryTitle?: string;
   /** Client-neutral field photography shown in the "In the field" section.
    *  Only use images with no confirmed case-study client here. */
   gallery?: readonly MediaRef[];

@@ -16,11 +16,9 @@ export function Step1Service() {
   } = useFormContext<QuoteInput>();
   const selected = watch('services') ?? [];
   const primary = watch('primaryService');
-  const canPickPrimary = selected.length > 0;
 
   // Auto-set primary when exactly one service is picked, and clear it if
-  // the currently-primary service is deselected. Removes the confusing
-  // "why can't I click these?" step for single-service enquiries.
+  // the currently-primary service is deselected.
   // Key on a stable string so the effect only runs when `services` changes.
   const selectedKey = selected.join('|');
   useEffect(() => {
@@ -48,7 +46,7 @@ export function Step1Service() {
           Which services do you need?
         </h2>
         <p className="mt-2 max-w-xl text-sm text-[var(--color-ink)]/70">
-          Pick everything that applies. We&rsquo;ll narrow the primary focus below.
+          Pick everything that applies. If you choose more than one, we&rsquo;ll ask which matters most.
         </p>
       </header>
 
@@ -75,39 +73,28 @@ export function Step1Service() {
         <FieldError name="services">{errors.services?.message}</FieldError>
       </fieldset>
 
-      <fieldset>
-        <legend className="mb-3 text-sm font-medium text-[var(--color-ink)]">
-          Which is the primary need?
-        </legend>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {SERVICE_OPTIONS.map((opt) => {
-            const disabled = !selected.includes(opt.value);
-            return (
+      {/* One service is its own primary need, so the question only appears once
+          there is a real choice, and lists only what was picked. */}
+      {selected.length > 1 && (
+        <fieldset>
+          <legend className="mb-3 text-sm font-medium text-[var(--color-ink)]">
+            Which is the primary need?
+          </legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {SERVICE_OPTIONS.filter((opt) => selected.includes(opt.value)).map((opt) => (
               <SelectableCard
                 key={opt.value}
                 variant="radio"
                 value={opt.value}
                 label={opt.label}
-                hint={disabled ? 'Select above first' : undefined}
-                disabled={disabled}
                 {...register('primaryService')}
-                {...invalidProps(
-                  'primaryService',
-                  canPickPrimary ? errors.primaryService?.message : undefined,
-                )}
+                {...invalidProps('primaryService', errors.primaryService?.message)}
               />
-            );
-          })}
-        </div>
-        {!canPickPrimary && (
-          <p className="mt-2 text-xs text-[var(--color-ink)]/60">
-            Choose one or more services above to enable primary selection.
-          </p>
-        )}
-        {canPickPrimary && (
+            ))}
+          </div>
           <FieldError name="primaryService">{errors.primaryService?.message}</FieldError>
-        )}
-      </fieldset>
+        </fieldset>
+      )}
     </div>
   );
 }

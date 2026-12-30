@@ -60,7 +60,8 @@ export const feedbackSchema = z.object({
   /** Explicit permission to publish the feedback on marketing surfaces. */
   allowPublic: z.boolean().default(false),
 
-  /** Required — "contact me about this feedback". Mirrors the quote form. */
+  /** Required: "keep this feedback and, if I left an email, reply about it".
+   *  Worded for people who leave no contact details. */
   consent: z.literal(true, {
     message: 'Consent is required to submit',
   }),

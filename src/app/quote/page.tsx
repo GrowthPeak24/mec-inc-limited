@@ -20,7 +20,7 @@ export default function QuotePage() {
         <h1 className="mt-3 font-[var(--font-display)] text-3xl font-semibold text-[var(--color-ink)] md:text-4xl">
           A four-step brief. We&rsquo;ll take it from there.
         </h1>
-        <p className="mt-4 text-base text-[var(--color-ink)]/70">
+        <p className="mx-auto mt-4 max-w-2xl text-base text-[var(--color-ink)]/70">
           Four short steps, then a senior producer replies within one business day.
           The more context you share up front, the sharper our first response.
           Nothing here is binding. It&rsquo;s just enough for us to scope.

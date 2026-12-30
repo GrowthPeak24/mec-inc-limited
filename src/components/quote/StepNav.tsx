@@ -32,7 +32,7 @@ export function StepNav({ step, submitting, onBack, onNext }: Props) {
         type={isLast ? 'submit' : 'button'}
         onClick={isLast ? undefined : onNext}
         disabled={submitting}
-        className="inline-flex items-center gap-2 rounded-full bg-[var(--color-ink)] px-6 py-2.5 text-sm font-semibold text-[var(--color-paper)] shadow-[0_10px_30px_-10px_rgba(15,82,186,0.5)] transition-colors hover:bg-[var(--color-ink-2)] disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-full bg-[var(--color-ink)] px-6 py-2.5 text-sm font-semibold text-[var(--color-paper)] shadow-cta transition-colors hover:bg-[var(--color-ink-2)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isLast ? (submitting ? 'Submitting…' : 'Submit') : 'Continue'}
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>

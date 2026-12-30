@@ -9,7 +9,7 @@ import { ReviewSummary } from './ReviewSummary';
  *  `z.enum(...).optional()` accepts an unset field. */
 const emptyToUndef = { setValueAs: (v: unknown) => (v === '' ? undefined : v) };
 
-export function Step4Details() {
+export function Step4Details({ onEdit }: { onEdit: (step: 1 | 2 | 3) => void }) {
   const {
     register,
     formState: { errors },
@@ -33,7 +33,7 @@ export function Step4Details() {
         <div>
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
-              Company / organisation <span className="text-red-600">*</span>
+              Company / organisation <span className="text-[var(--color-danger)]">*</span>
             </span>
             <input
               type="text"
@@ -50,7 +50,7 @@ export function Step4Details() {
         <div>
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
-              Your name <span className="text-red-600">*</span>
+              Your name <span className="text-[var(--color-danger)]">*</span>
             </span>
             <input
               type="text"
@@ -74,7 +74,7 @@ export function Step4Details() {
         <div>
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
-              Work email <span className="text-red-600">*</span>
+              Work email <span className="text-[var(--color-danger)]">*</span>
             </span>
             <input
               type="email"
@@ -123,7 +123,7 @@ export function Step4Details() {
         </label>
       </div>
 
-      <ReviewSummary />
+      <ReviewSummary onEdit={onEdit} />
 
       <div>
         <label className="flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--color-line-ink)] bg-[var(--color-sand)] p-4">
@@ -145,7 +145,7 @@ export function Step4Details() {
             >
               privacy notice<span className="sr-only"> (opens in a new tab)</span>
             </a>
-            . <span className="text-red-600">*</span>
+            . <span className="text-[var(--color-danger)]">*</span>
           </span>
         </label>
         <FieldError name="consent">{errors.consent?.message}</FieldError>

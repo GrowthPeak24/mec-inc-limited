@@ -11,6 +11,21 @@ const config: NextConfig = {
   experimental: {
     optimizePackageImports: ['react-hook-form', 'zod'],
   },
+  async redirects() {
+    // Case studies that were merged or renamed when their copy was corrected.
+    return [
+      {
+        source: '/portfolio/geddes-refrigeration-summer-sale',
+        destination: '/portfolio/grl-cool-fi-di-summer',
+        permanent: true,
+      },
+      {
+        source: '/portfolio/mcintosh-bedding-showroom',
+        destination: '/portfolio/mcintosh-bedding-booth',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     // CSP for a first-party marketing site: no third-party scripts. Server
     // Actions post same-origin. `'unsafe-inline'` remains on script-src

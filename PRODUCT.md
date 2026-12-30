@@ -32,7 +32,7 @@ One owner-operated team across marketing, events and catering. A single senior p
 
 - Three pillars: Strategic Marketing, Event Production, Bespoke Catering. The Quote Builder adds a fourth selectable service, Stage & Booth Build.
 - Forms are a fixed critical path and are out of scope for visual work unless the user says otherwise: ContactForm, FeedbackForm, QuoteBuilder and its steps.
-- Ten case studies, filterable by discipline through URL query parameters so filtering works without JavaScript.
+- Nine case studies, filterable by discipline through URL query parameters so filtering works without JavaScript.
 - Client photography and logos come from the client's own folders and the source deck. AI upscaling must never alter faces or lettering; rejected upscales are dropped rather than shipped low-resolution.
 - Client logos must not be recoloured; NCB and Scotiabank have strict brand guidelines.
 - Only one third-party runtime origin is allowed (the OpenStreetMap embed on `/contact`).
@@ -47,10 +47,10 @@ One owner-operated team across marketing, events and catering. A single senior p
 ## Evidence on Hand
 
 - Ten case studies with client names, dates, challenge, approach and result text in `src/content/case-studies.ts`. Metrics are mostly qualitative (for example "500+ honourees"); there are no measured business outcomes.
-- About 25 client logos in `src/assets/logos/`.
-- Client-supplied event photography under `src/assets/media/`, mapped by hand to the correct clients. Some case-study galleries (Wisynco, Bigga, GRL) are intentionally empty.
+- 23 client logos in `src/assets/logos/`.
+- Client-supplied event photography under `src/assets/media/`, mapped by hand to the correct clients. Some case-study galleries (Wisynco, Bigga, McIntosh, Hampden) are intentionally empty.
 - Not on hand, and must not be invented: client testimonials, named references, quantified campaign results, awards, press coverage, pricing.
-- None of the headline claims ("10+ years", "25+ blue-chip clients", "owner-operated") has been confirmed as fact. The user marked them all as pending client verification, so treat them as provisional wherever they appear.
+- None of the headline claims ("10+ years", "20+ blue-chip clients", "owner-operated") has been confirmed as fact. The user marked them all as pending client verification, so treat them as provisional wherever they appear.
 
 ## Product Principles
 

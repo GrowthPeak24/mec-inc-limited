@@ -25,7 +25,7 @@ export default function FeedbackPage() {
         <p className="mt-4 text-base text-[var(--color-ink)]/70">
           One rating. One paragraph. It takes under a minute and it directly
           shapes how we run the next brief. If you&rsquo;d prefer we keep it
-          internal, leave the &ldquo;quote me publicly&rdquo; box unchecked.
+          internal, leave the &ldquo;You may quote me publicly&rdquo; box unticked.
         </p>
       </header>
 

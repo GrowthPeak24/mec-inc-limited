@@ -68,7 +68,7 @@ export default async function ThankYouPage({
           </span>
 
           <h1
-            className="confirm-rise mt-8 text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-[var(--color-ink)] sm:text-[2.5rem]"
+            className="confirm-rise mt-8 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-[var(--color-ink)] sm:text-4xl"
             style={{ '--confirm-delay': '90ms' } as React.CSSProperties}
           >
             {firstName ? `Thank you, ${firstName}!` : 'Thank you!'}
@@ -94,7 +94,7 @@ export default async function ThankYouPage({
           )}
 
           <p
-            className="confirm-rise mx-auto mt-6 max-w-[44ch] text-sm leading-relaxed text-[var(--color-ink)]/75 sm:text-[0.9375rem]"
+            className="confirm-rise mx-auto mt-6 max-w-[44ch] text-sm leading-relaxed text-[var(--color-ink)]/75"
             style={{ '--confirm-delay': '220ms' } as React.CSSProperties}
           >
             An MEC Inc Ltd producer will review your requirements and be in touch within one
@@ -102,7 +102,7 @@ export default async function ThankYouPage({
           </p>
 
           <p
-            className="confirm-rise mx-auto mt-3 max-w-[44ch] text-sm leading-relaxed text-[var(--color-ink)]/75 sm:text-[0.9375rem]"
+            className="confirm-rise mx-auto mt-3 max-w-[44ch] text-sm leading-relaxed text-[var(--color-ink)]/75"
             style={{ '--confirm-delay': '280ms' } as React.CSSProperties}
           >
             We&rsquo;ll send your tailored proposal from{' '}

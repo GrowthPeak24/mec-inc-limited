@@ -128,7 +128,7 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
             <SectionHeading
               tone="paper"
               eyebrow="In the field"
-              title={`${cat.name} setups we have produced.`}
+              title={cat.galleryTitle}
             />
           </Reveal>
           <div className="mt-12">

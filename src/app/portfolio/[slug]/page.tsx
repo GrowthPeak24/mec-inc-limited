@@ -10,6 +10,7 @@ import { MetricsBar } from '@/components/portfolio/MetricsBar';
 import { ProjectGallery } from '@/components/portfolio/ProjectGallery';
 import { NextCaseStudy } from '@/components/portfolio/NextCaseStudy';
 import { QuoteCTA } from '@/components/home/QuoteCTA';
+import { clsx } from '@/lib/clsx';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { caseStudySchema } from '@/lib/seo/case-study-jsonld';
 import { breadcrumbSchema } from '@/lib/seo/service-jsonld';
@@ -48,6 +49,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const study: CaseStudy | undefined = CASE_STUDIES[idx];
   if (!study) notFound();
 
+  const small = study.heroIsSmall === true;
   const next: CaseStudy | undefined = CASE_STUDIES[(idx + 1) % CASE_STUDIES.length];
 
   const crumbs = [
@@ -64,13 +66,21 @@ export default async function CaseStudyPage({ params }: PageProps) {
         className="relative bg-[var(--color-ink)] text-[var(--color-paper)]"
       >
         <div className="relative h-[62vh] min-h-[420px] w-full overflow-hidden">
-          <MediaImage
-            media={study.hero}
-            fill
-            sizes="100vw"
-            priority
-            className="object-cover"
-          />
+          <div className={clsx('absolute inset-0', small && 'lg:left-auto lg:w-[900px]')}>
+            <MediaImage
+              media={study.hero}
+              fill
+              sizes={small ? '(max-width: 1023px) 100vw, 900px' : '100vw'}
+              priority
+              className="object-cover"
+            />
+            {small && (
+              <div
+                aria-hidden
+                className="absolute inset-0 hidden bg-gradient-to-r from-[var(--color-ink)] to-transparent to-50% lg:block"
+              />
+            )}
+          </div>
           {/* Photo at full strength above; the scrim goes near-solid ink across the
               bottom 40%, which is where the title block below is pulled up into. */}
           <div

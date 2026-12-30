@@ -51,7 +51,7 @@ export const SERVICE_CATEGORIES = [
       {
         title: 'Campaign design',
         items: [
-          'Integrated ATL / BTL / digital campaigns',
+          'Integrated mass-media, in-person and digital campaigns',
           'Creative direction and art direction',
           'Copywriting and scripting',
           'Content production (photo, video, motion)',
@@ -81,6 +81,7 @@ export const SERVICE_CATEGORIES = [
         a: 'For strategic marketing we prefer engagements of 12 weeks or more so the work has time to be measured. Single-campaign sprints are possible for existing clients.',
       },
     ],
+    galleryTitle: 'Booths and activations we have built.',
     gallery: [
       { src: honeyBunBooth, alt: 'Honey Bun and Buccaneer branded expo booth built by MEC.' },
       { src: scotiaInsuranceBooth, alt: 'Scotia Insurance lounge-style booth with a ScotiaBridge display.' },
@@ -147,6 +148,7 @@ export const SERVICE_CATEGORIES = [
         a: 'Yes. We routinely produce across Jamaica and the wider Caribbean. Travel, freight and permitting are scoped into the estimate.',
       },
     ],
+    galleryTitle: 'Event setups we have produced.',
     gallery: [
       { src: poolsideLantern, alt: 'Poolside evening set-up with draped cabanas and a lantern centrepiece.' },
       { src: cinemaLounge, alt: 'Cinema-themed lounge with white armchairs and framed art, styled by MEC.' },
@@ -227,6 +229,7 @@ export const SERVICE_CATEGORIES = [
         a: 'Every catering engagement includes a trained MEC service team sized to the format and guest count.',
       },
     ],
+    galleryTitle: 'Tables and settings we have styled.',
     gallery: [
       { src: vegetableSkillet, alt: 'Cast-iron skillet of seasoned vegetables served at an MEC event.' },
       { src: lanternTable, alt: 'Poolside table styled with a lantern and mason-jar candles.' },

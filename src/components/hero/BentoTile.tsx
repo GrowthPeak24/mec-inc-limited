@@ -17,8 +17,8 @@ type Props = {
 
 /** One rectangle in the hero bento. Owns its own image, badge and
  *  caption. Parent decides grid position / aspect ratio via className.
- *  Surface treatment: inset hairline ring + layered scrim so the caption
- *  holds contrast over any photograph. */
+ *  The scrim belongs to the caption block, not the tile, so it always starts
+ *  above the first line of text however tall the tile or long the caption. */
 export function BentoTile({
   media,
   label,
@@ -46,13 +46,13 @@ export function BentoTile({
         priority={priority}
         className="object-cover transition-transform duration-[var(--duration-image-zoom)] ease-out-soft group-hover:scale-[var(--scale-image-zoom)]"
       />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/5"
-      />
-      <div className="absolute inset-0 flex flex-col justify-between p-4 md:p-6">
-        <FrostedBadge>{label}</FrostedBadge>
-        <div>
+      <div className="absolute inset-0 flex flex-col justify-between">
+        <div className="p-4 pb-0 md:p-6 md:pb-0">
+          <FrostedBadge>{label}</FrostedBadge>
+        </div>
+        {/* 65% black at the top line of text keeps white at 4.5:1 or better even
+            over a white tablecloth. The padding above it is the fade. */}
+        <div className="bg-gradient-to-t from-black/85 via-black/65 via-75% to-transparent p-4 pt-12 md:p-6 md:pt-16">
           <p className="max-w-[26ch] text-base font-medium leading-snug text-white sm:text-lg md:text-xl">
             {caption}
           </p>

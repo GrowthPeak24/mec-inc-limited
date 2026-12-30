@@ -42,7 +42,7 @@ export async function sendLeadNotification(args: {
     `Budget: ${data.budgetBand ?? '-'}`,
     `Production needs: ${data.productionNeeds.length ? data.productionNeeds.join(', ') : '-'}`,
     `Theme: ${data.themePreference ?? '-'}`,
-    `Catering: ${data.cateringRequired ? data.cateringStyle ?? 'yes' : 'no'}`,
+    `Catering: ${data.services.includes('bespoke-catering') ? data.cateringStyle ?? 'yes' : 'no'}`,
     '',
     `Objectives: ${data.objectives ?? '-'}`,
     `Notes: ${data.notes ?? '-'}`,

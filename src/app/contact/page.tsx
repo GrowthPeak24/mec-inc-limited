@@ -33,7 +33,7 @@ const MAP_EMBED = `https://www.openstreetmap.org/export/embed.html?bbox=${MAP_BB
 export default function ContactPage() {
   return (
     <Section size="md">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+      <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:grid-rows-[auto_1fr] lg:gap-y-8">
         <div>
           <p className="eyebrow text-[var(--color-sapphire)]">
             Contact
@@ -96,14 +96,21 @@ export default function ContactPage() {
               </dd>
             </div>
           </dl>
+        </div>
 
-          <div className="mt-8 overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-line-ink)]">
+        {/* Before the map in the source, so phones reach the form first. */}
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <ContactForm />
+        </div>
+
+        <div>
+          <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-line-ink)]">
             <iframe
               title={MAP_LABEL}
               src={MAP_EMBED}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="block aspect-[16/9] w-full border-0 bg-[linear-gradient(135deg,#F5F1EA,#E8DFCF)]"
+              className="block aspect-[16/9] w-full border-0 bg-[linear-gradient(135deg,var(--color-sand),var(--color-sand-2))]"
             />
             <a
               href={OPEN_MAPS}
@@ -125,9 +132,6 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div>
-          <ContactForm />
-        </div>
       </div>
     </Section>
   );

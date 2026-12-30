@@ -21,7 +21,8 @@ function values<T extends readonly { value: string }[]>(opts: T) {
 export const step1Schema = z.object({
   services: z
     .array(z.enum(values(SERVICE_OPTIONS)))
-    .min(1, 'Pick at least one service'),
+    .min(1, 'Pick at least one service')
+    .max(SERVICE_OPTIONS.length),
   primaryService: z.enum(values(SERVICE_OPTIONS), {
     message: 'Choose your primary need',
   }),
@@ -37,7 +38,10 @@ export const step2Schema = z.object({
   dateFlexible: z.boolean().default(false),
   location: z.string().max(120).optional(),
   budgetBand: z.enum(values(BUDGET_BAND_OPTIONS)).optional(),
-  productionNeeds: z.array(z.enum(values(PRODUCTION_NEEDS_OPTIONS))).default([]),
+  productionNeeds: z
+    .array(z.enum(values(PRODUCTION_NEEDS_OPTIONS)))
+    .max(PRODUCTION_NEEDS_OPTIONS.length)
+    .default([]),
 });
 
 export const step3Schema = z.object({
@@ -47,7 +51,6 @@ export const step3Schema = z.object({
   // `z.enum(...).optional()` rejects `null`, which silently blocks the
   // Step 3 → 4 advance and fails final submit. `.nullish()` accepts both.
   themePreference: z.enum(values(THEME_OPTIONS)).nullish(),
-  cateringRequired: z.boolean().default(false),
   cateringStyle: z.enum(values(CATERING_STYLE_OPTIONS)).nullish(),
   objectives: z.string().max(600).optional(),
   notes: z.string().max(1200).optional(),
@@ -113,17 +116,16 @@ const dateRule = step2Schema
     }
   });
 
-// A catering-only brief implies catering, so it needs a style too.
+// Catering is wanted exactly when it is one of the services. There is no separate
+// flag: a second one let a brief say "Bespoke Catering" and "not required" at once.
+// Postgres enforces the style too (quote_requests_catering_style_when_required).
 const cateringRule = z
   .object({
     services: step1Schema.shape.services,
-    cateringRequired: step3Schema.shape.cateringRequired,
     cateringStyle: step3Schema.shape.cateringStyle,
   })
   .superRefine((data, ctx) => {
-    const onlyCatering =
-      data.services.length === 1 && data.services[0] === 'bespoke-catering';
-    if ((onlyCatering || data.cateringRequired) && !data.cateringStyle) {
+    if (data.services.includes('bespoke-catering') && !data.cateringStyle) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['cateringStyle'],
@@ -159,7 +161,6 @@ export const STEP_FIELDS = {
   ] as const,
   3: [
     'themePreference',
-    'cateringRequired',
     'cateringStyle',
     'objectives',
     'notes',

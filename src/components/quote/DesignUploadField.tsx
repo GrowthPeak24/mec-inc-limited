@@ -136,7 +136,8 @@ export function DesignUploadField() {
         </div>
 
         <p id="design-upload-hint" className="text-xs text-[var(--color-ink)]/70">
-          PNG, JPG, WEBP or PDF &middot; up to 10&nbsp;MB.
+          PNG, JPG, WEBP or PDF &middot; up to 10&nbsp;MB. Anyone with the file&rsquo;s link can
+          open it, so please don&rsquo;t upload confidential material.
         </p>
 
         {status.kind === 'uploading' && (
@@ -145,7 +146,7 @@ export function DesignUploadField() {
           </p>
         )}
         {status.kind === 'error' && (
-          <p className="text-sm text-red-600" role="alert">
+          <p className="text-sm text-[var(--color-danger)]" role="alert">
             {status.message}
           </p>
         )}

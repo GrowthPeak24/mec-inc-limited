@@ -2,7 +2,6 @@ import type { ClientLogo } from '@/types/content';
 
 import ncb from '@/assets/logos/ncb.png';
 import scotiabank from '@/assets/logos/scotiabank.png';
-import scotiabankMark from '@/assets/logos/scotiabank-mark.png';
 import nestle from '@/assets/logos/nestle.png';
 import wisyncoEco from '@/assets/logos/wisynco-eco.png';
 import lasco from '@/assets/logos/lasco-financial-services.png';
@@ -12,7 +11,6 @@ import terraNova from '@/assets/logos/terra-nova.png';
 import kingstonFreeport from '@/assets/logos/kingston-freeport-terminal.png';
 import grl from '@/assets/logos/grl.png';
 import mcintosh from '@/assets/logos/mcintosh-bedding.png';
-import vcb from '@/assets/logos/vcb.png';
 import hampden from '@/assets/logos/hampden-estate.png';
 import fidelity from '@/assets/logos/fidelity-motors.png';
 import bytesori from '@/assets/logos/bytesori.png';
@@ -29,7 +27,7 @@ import ncbCapital from '@/assets/logos/ncb-capital-markets.png';
 /** Order chosen for the marquee: heavy-hitter enterprise brands first,
  *  then partners, then longer-tail — so a viewer who only sees the first
  *  loop still recognises the credibility. Marquee duplicates the list
- *  exactly once in the DOM, so keeping this ~24 items keeps the track
+ *  exactly once in the DOM, so keeping this 20-odd items keeps the track
  *  visually dense without exceeding one screen at 1440px. */
 export const CLIENT_LOGOS = [
   { name: 'NCB', src: ncb },
@@ -38,17 +36,15 @@ export const CLIENT_LOGOS = [
   { name: 'Wisynco', src: wisyncoEco },
   { name: 'LASCO Financial', src: lasco },
   { name: 'Honey Bun', src: honeyBun },
-  { name: 'JPS', src: jps },
+  { name: 'JPS & Partners Co-operative Credit Union', src: jps },
   { name: 'Terra Nova', src: terraNova },
   { name: 'Kingston Freeport Terminal', src: kingstonFreeport },
-  { name: 'GRL', src: grl },
+  { name: 'Geddes Refrigeration (GRL)', src: grl },
   { name: 'McIntosh Bedding', src: mcintosh },
   { name: 'Hampden Estate', src: hampden },
   { name: 'Fidelity Motors', src: fidelity },
   { name: 'NCB Capital Markets', src: ncbCapital },
-  { name: 'Scotiabank Mark', src: scotiabankMark },
-  { name: 'VCB', src: vcb },
-  { name: 'VCB Foundation', src: vcbFoundation },
+  { name: 'Veronica Campbell Brown Foundation', src: vcbFoundation },
   { name: 'Financial Services Commission', src: fsc },
   { name: 'Jamaica Customs Agency', src: jca },
   { name: 'ZIM: The X-Factor', src: zim },

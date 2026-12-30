@@ -40,7 +40,6 @@ export function ContactForm() {
       primaryService: 'strategic-marketing' as const,
       dateFlexible: true,
       productionNeeds: [],
-      cateringRequired: false,
       company: String(fd.get('company') ?? ''),
       contactName: String(fd.get('contactName') ?? ''),
       email: String(fd.get('email') ?? ''),
@@ -102,7 +101,7 @@ export function ContactForm() {
         <div>
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
-              Company <span className="text-red-600">*</span>
+              Company <span className="text-[var(--color-danger)]">*</span>
             </span>
             <input
               name="company" required
@@ -116,7 +115,7 @@ export function ContactForm() {
         <div>
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
-              Your name <span className="text-red-600">*</span>
+              Your name <span className="text-[var(--color-danger)]">*</span>
             </span>
             <input
               name="contactName" required
@@ -130,7 +129,7 @@ export function ContactForm() {
         <div>
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
-              Work email <span className="text-red-600">*</span>
+              Work email <span className="text-[var(--color-danger)]">*</span>
             </span>
             <input
               name="email" type="email" required
@@ -160,7 +159,7 @@ export function ContactForm() {
       <div>
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
-            How can we help? <span className="text-red-600">*</span>
+            How can we help? <span className="text-[var(--color-danger)]">*</span>
           </span>
           <textarea
             name="notes"
@@ -193,7 +192,7 @@ export function ContactForm() {
           />
           <span className="text-sm text-[var(--color-ink)]">
             I consent to MEC Inc. contacting me about this enquiry.{' '}
-            <span className="text-red-600">*</span>
+            <span className="text-[var(--color-danger)]">*</span>
           </span>
         </label>
         <FieldError name="consent">{fieldErr('consent')}</FieldError>
@@ -202,7 +201,7 @@ export function ContactForm() {
       {status.kind === 'error' && (
         <p
           role="alert"
-          className="rounded-[var(--radius-md)] border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800"
+          className="rounded-[var(--radius-md)] border border-[var(--color-danger-line)] bg-[var(--color-danger-surface)] px-4 py-3 text-sm text-[var(--color-danger)]"
         >
           {status.message}
         </p>

@@ -13,16 +13,16 @@ export function NextCaseStudy({ study }: { study: CaseStudy }) {
           media={study.hero}
           fill
           sizes="100vw"
-          className="object-cover opacity-60 transition-transform duration-[var(--duration-image-zoom)] ease-out-soft group-hover:scale-[var(--scale-image-zoom)] group-hover:opacity-70"
+          className="object-cover opacity-60 transition-transform duration-[var(--duration-image-zoom)] ease-out-soft group-hover:scale-[var(--scale-image-zoom)]"
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-r from-[var(--color-ink)] via-[var(--color-ink)]/80 to-[var(--color-ink)]/45 md:via-[var(--color-ink)]/60 md:to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[var(--color-ink)] via-[var(--color-ink)]/80 to-[var(--color-ink)]/45 lg:via-[var(--color-ink)]/60 lg:to-transparent"
         />
       </div>
       {/* In flow, not absolute: the text sets the height, so it can never clip. */}
       <div className="relative flex min-h-[16rem] flex-col justify-center p-8 md:aspect-[21/8] md:min-h-0 md:p-14">
-        <p className="eyebrow text-[var(--color-accent-on-dark)]">
+        <p className="eyebrow text-[var(--color-paper)]">
           Next case study
         </p>
         <h3 className="mt-3 max-w-3xl text-2xl font-semibold tracking-tight md:text-4xl">

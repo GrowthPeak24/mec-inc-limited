@@ -11,6 +11,7 @@ import { quoteSchema, STEP_FIELDS, type QuoteInput } from '@/lib/schema/quote';
  *  *output* shape. Split them explicitly. */
 type QuoteFormInput = z.input<typeof quoteSchema>;
 import { submitQuote } from '@/actions/quote';
+import { SERVICE_OPTIONS } from '@/content/quote-options';
 import { focusFirstInvalid, prefersReducedMotion } from '@/components/ui/Field';
 import { StepProgress } from './StepProgress';
 import { StepNav } from './StepNav';
@@ -55,7 +56,6 @@ const DEFAULT_VALUES: DefaultValues<QuoteFormInput> = {
   services: [],
   productionNeeds: [],
   dateFlexible: false,
-  cateringRequired: false,
   consent: undefined,
   website: '',
 };
@@ -110,6 +110,8 @@ export function QuoteBuilder() {
   const stepRef = useRef<Step>(1);
   /** True only when the user changed step, so the first paint never scrolls. */
   const stepMovedRef = useRef(false);
+  /** Set by a rejected step; cleared once focus reaches the first error. */
+  const revealErrorsRef = useRef(false);
 
   const methods = useForm<QuoteFormInput, unknown, QuoteInput>({
     resolver: zodResolver(quoteSchema),
@@ -118,6 +120,16 @@ export function QuoteBuilder() {
     shouldFocusError: false,
     defaultValues: DEFAULT_VALUES,
   });
+
+  // Read `errors` so this component re-renders when they change. React Hook Form
+  // publishes them after the submit handler returns, so focusing from the handler
+  // or an animation frame can run before any field is marked invalid.
+  const { errors } = methods.formState;
+  useEffect(() => {
+    if (revealErrorsRef.current && focusFirstInvalid(formRef.current)) {
+      revealErrorsRef.current = false;
+    }
+  }, [errors, submitError]);
 
   // Restore a draft, and put the start time into the payload for the Server
   // Action's dwell-time check. A draft keeps its ORIGINAL start time: a fresh one
@@ -137,6 +149,10 @@ export function QuoteBuilder() {
       methods.setValue('formStartedAt', mountedAtRef.current, {
         shouldValidate: false,
       });
+      // Links such as "Request a catering proposal" arrive with ?service=.
+      const wanted = new URLSearchParams(window.location.search).get('service');
+      const service = SERVICE_OPTIONS.find((o) => o.value === wanted)?.value;
+      if (service) methods.setValue('services', [service]);
     }
   }, [methods]);
 
@@ -144,6 +160,7 @@ export function QuoteBuilder() {
   // would otherwise linger after the fields have been corrected.
   useEffect(() => {
     const sub = methods.watch(() => {
+      revealErrorsRef.current = false;
       setSubmitError(null);
       writeDraft(stepRef.current, methods.getValues());
     });
@@ -171,14 +188,10 @@ export function QuoteBuilder() {
   function goTo(next: Step) {
     if (next === stepRef.current) return;
     stepRef.current = next;
+    revealErrorsRef.current = false;
     stepMovedRef.current = true;
     setStep(next);
     writeDraft(next, methods.getValues());
-  }
-
-  /** Focus the first failing field once React has painted the errors. */
-  function revealErrors() {
-    requestAnimationFrame(() => focusFirstInvalid(formRef.current));
   }
 
   async function handleNext() {
@@ -188,15 +201,15 @@ export function QuoteBuilder() {
     if (!ok) {
       // Never fail silently — surface which fields are blocking the advance.
       setSubmitError(errorSummary(fields.filter((f) => methods.getFieldState(f).invalid)));
-      revealErrors();
+      revealErrorsRef.current = true;
       return;
     }
     goTo(Math.min(4, step + 1) as Step);
   }
 
-  function handleBack() {
+  function goBackTo(target: Step) {
     setSubmitError(null);
-    goTo(Math.max(1, step - 1) as Step);
+    goTo(target);
   }
 
   const onSubmit = methods.handleSubmit(
@@ -218,7 +231,7 @@ export function QuoteBuilder() {
                 }
               }
             }
-            revealErrors();
+            revealErrorsRef.current = true;
             return;
           }
           clearDraft();
@@ -243,14 +256,14 @@ export function QuoteBuilder() {
       );
       setSubmitError(errorSummary(bad));
       if (stepWithError && stepWithError !== step) goTo(stepWithError);
-      else revealErrors();
+      else revealErrorsRef.current = true;
     },
   );
 
   return (
     <FormProvider {...methods}>
       <div ref={topRef} className="mx-auto max-w-3xl">
-        <StepProgress current={step} />
+        <StepProgress current={step} onSelect={goBackTo} />
         {/* Screen-reader live announcement of the current step. */}
         <div className="sr-only" role="status" aria-live="polite">
           {STEP_TITLES[step]}
@@ -266,12 +279,12 @@ export function QuoteBuilder() {
             {step === 1 && <Step1Service />}
             {step === 2 && <Step2Scale />}
             {step === 3 && <Step3Concept />}
-            {step === 4 && <Step4Details />}
+            {step === 4 && <Step4Details onEdit={goBackTo} />}
           </div>
 
           {submitError && (
             <p
-              className="mt-6 rounded-[var(--radius-md)] border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800"
+              className="mt-6 rounded-[var(--radius-md)] border border-[var(--color-danger-line)] bg-[var(--color-danger-surface)] px-4 py-3 text-sm text-[var(--color-danger)]"
               role="alert"
             >
               {submitError}
@@ -281,12 +294,12 @@ export function QuoteBuilder() {
           <StepNav
             step={step}
             submitting={isPending}
-            onBack={handleBack}
+            onBack={() => goBackTo(Math.max(1, step - 1) as Step)}
             onNext={handleNext}
           />
         </form>
 
-        <p className="mt-6 text-center text-xs text-[var(--color-ink)]/60">
+        <p className="mt-6 text-center text-xs text-[var(--color-ink)]/70">
           Prefer to talk? Call{' '}
           <a href="tel:+18765658200" className="underline">
             +1 (876) 565-8200

@@ -25,10 +25,8 @@ import wisyncoHero from '@/assets/media/case-studies/wisynco-eco-club/01-hero.av
 // -- Bigga Share With Care -------------------------------------------
 import biggaHero from '@/assets/media/case-studies/bigga-share-with-care/01-hero.avif';
 
-// -- GRL Cool Fi Di Summer -------------------------------------------
+// -- Geddes Refrigeration (GRL), Cool Fi Di Summer --------------------
 import grlHero from '@/assets/media/case-studies/grl-cool-fi-di-summer/01-hero.avif';
-
-// -- Geddes Refrigeration --------------------------------------------
 import geddesHero from '@/assets/media/case-studies/geddes-refrigeration-summer-sale/01-hero.avif';
 import geddesGlacier from '@/assets/media/case-studies/geddes-refrigeration-summer-sale/02-glacier-ad.avif';
 
@@ -177,7 +175,7 @@ export const CASE_STUDIES = [
     year: 2024,
     tags: ['Strategic Marketing'],
     metrics: [
-      { label: 'Channels', value: 'Influencer + BTL' },
+      { label: 'Channels', value: 'Influencers + activations' },
       { label: 'Partners', value: 'Community NGOs' },
       { label: 'Focus', value: 'Purpose narrative' },
     ],
@@ -191,57 +189,62 @@ export const CASE_STUDIES = [
     result:
       'A campaign that landed the purpose message without brand tension, and gave partner NGOs measurable amplification of their own outreach.',
     hero: { src: biggaHero, alt: 'Students watching the Bigga schools-tour stage and screen.' },
+    heroIsSmall: true,
     // The 230px interview photo failed upscale review (faces, logo lettering).
     gallery: [],
     featured: true,
   },
   {
     slug: 'grl-cool-fi-di-summer',
-    client: 'GRL',
-    title: 'GRL: Cool Fi Di Summer',
+    client: 'Geddes Refrigeration (GRL)',
+    title: 'Geddes Refrigeration: Cool Fi Di Summer',
     summary:
-      'Youth-facing summer campaign for GRL blending lifestyle photography and always-on social content into a coherent seasonal identity.',
-    year: 2023,
+      'Summer campaign for Geddes Refrigeration (GRL), selling air conditioning with one Jamaican line and people enjoying the cool at home.',
+    year: 2024,
     tags: ['Strategic Marketing'],
     metrics: [
-      { label: 'Season', value: 'Summer 2023' },
-      { label: 'Focus', value: 'Lifestyle content' },
-      { label: 'Audience', value: 'Youth market' },
+      { label: 'Season', value: 'Summer' },
+      { label: 'Offer', value: 'Sale on all AC units' },
+      { label: 'Audience', value: 'Homes and businesses' },
     ],
     challenge:
-      'Own the summer conversation for a youth brand in a category crowded with tactical seasonal creative, without collapsing into templated posting.',
+      'Give an air-conditioning sale a personality of its own at the time of year when every retailer is advertising.',
     approach: [
-      'Built a coherent seasonal identity that could carry across still, motion and social.',
-      'Cast talent that reflected the brand\u2019s actual audience rather than aspirational stereotypes.',
-      'Sequenced always-on content to sustain reach through the peak weeks.',
+      'Built the campaign around one Jamaican line, \u201cCool Fi Di Summer\u201d, set as an icy wordmark.',
+      'Led the sale adverts with people relaxing at home, and gave the Glacier range its own product advert.',
+      'Put the one-hour service response guarantee on the sale adverts.',
     ],
     result:
-      'A summer identity that read as one campaign across every touch-point, and that the brand could pick up again the following year.',
-    hero: { src: grlHero, alt: '\u201cCool Fi Di Summer\u201d social creative for GRL featuring a couple at home.' },
+      'A set of adverts tied together by the GRL purple, the contact strip and the service badges, so each one is recognisably Geddes.',
+    hero: { src: grlHero, alt: '\u201cCool Fi Di Summer\u201d advert for Geddes Refrigeration featuring a couple at home.', focal: '50% 12%' },
     // Other creatives failed upscale review (altered faces and small lettering).
-    gallery: [],
+    gallery: [
+      { src: geddesHero, alt: 'Geddes Refrigeration \u201cSummer Sale on all AC units\u201d advert.' },
+      { src: geddesGlacier, alt: 'GRL Glacier air-conditioner advert.' },
+    ],
     featured: false,
   },
   {
-    slug: 'mcintosh-bedding-showroom',
+    slug: 'mcintosh-bedding-booth',
     client: 'McIntosh Bedding',
-    title: 'McIntosh Bedding: showroom experience',
+    title: 'McIntosh Bedding: exhibition booth',
     summary:
-      'Retail experience design for the McIntosh Bedding showroom, elevating the in-store journey to match the premium product tier.',
+      'Exhibition booth for McIntosh Bedding Company, built like a small bedroom showroom so visitors could see the M-Bed range made up.',
     year: 2023,
-    tags: ['Strategic Marketing', 'Stage & Booth Build'],
+    tags: ['Stage & Booth Build'],
     metrics: [
-      { label: 'Format', value: 'Retail experience' },
-      { label: 'Scope', value: 'Journey + fit-out' },
+      { label: 'Format', value: 'Exhibition booth' },
+      { label: 'On display', value: 'M-Bed Collection' },
     ],
     challenge:
-      'Reset the in-store experience so it reflected McIntosh Bedding\u2019s premium positioning end-to-end.',
+      'Show full-size beds on an exhibition floor without the stand looking like a stockroom.',
     approach: [
-      'Redesigned guest journey through the showroom with intentional pacing and lighting.',
-      'Custom fixtures and merchandising fit-out to feature hero product tiers.',
+      'Laid the booth out as a bedroom, with made-up beds, a bench and framed wall art.',
+      'Ran the company name across the full width of the fascia.',
+      'Used a lit column to mark out the M-Bed Collection, with product details on the back wall.',
     ],
     result:
-      'A showroom experience aligned to the brand\u2019s premium positioning, ready to host trade partners and consumers with the same confidence.',
+      'An open, branded booth that let visitors walk up to the beds and compare them side by side.',
     hero: {
       src: mcintoshHero,
       alt: 'McIntosh Bedding Company booth with M-Bed display beds, built by MEC.',
@@ -252,55 +255,29 @@ export const CASE_STUDIES = [
   {
     slug: 'hampden-estate-activation',
     client: 'Hampden Estate',
-    title: 'Hampden Estate activation',
+    title: 'Hampden Estate: branded bar booth',
     summary:
-      'On-estate brand activation for Hampden, designed to translate heritage rum craftsmanship into a live, hospitality-forward experience.',
+      'Illuminated bar booth for Hampden Estate, with a floral wall and timber counter for serving guests after dark.',
     year: 2023,
-    tags: ['Event Production', 'Bespoke Catering'],
+    tags: ['Stage & Booth Build', 'Event Production'],
     metrics: [
-      { label: 'Setting', value: 'Estate venue' },
-      { label: 'Style', value: 'Heritage hospitality' },
+      { label: 'Format', value: 'Bar booth' },
+      { label: 'Setting', value: 'Outdoor, evening' },
     ],
     challenge:
-      'Bring Hampden\u2019s heritage brand story to life on-site without letting production overshadow the estate itself.',
+      'Give the Hampden name a presence guests could find at night, and a proper bar to gather around.',
     approach: [
-      'Production designed to sit within the estate\u2019s existing character, not on top of it.',
-      'Curated hospitality format anchored on the product story.',
+      'Set the estate\u2019s name in lit letters above the entrance, so the booth works as its own sign.',
+      'Dressed the back wall in flowers to give guests a natural photo spot.',
+      'Built a branded timber counter with bottle display behind it.',
     ],
     result:
-      'A live experience that felt native to the estate and gave guests a considered introduction to the Hampden brand.',
+      'A self-contained branded bar that reads clearly from a distance and still feels warm up close.',
     hero: {
       src: hampdenHero,
       alt: 'Illuminated Hampden Estate bar booth with a floral wall, built by MEC.',
     },
     gallery: [],
-    featured: false,
-  },
-  {
-    slug: 'geddes-refrigeration-summer-sale',
-    client: 'Geddes Refrigeration',
-    title: 'Geddes Refrigeration: summer sale campaign',
-    summary:
-      'Retail-driving seasonal campaign for Geddes Refrigeration, engineered to convert seasonal demand into showroom traffic.',
-    year: 2024,
-    tags: ['Strategic Marketing'],
-    metrics: [
-      { label: 'Objective', value: 'Retail traffic' },
-      { label: 'Window', value: 'Seasonal peak' },
-    ],
-    challenge:
-      'Convert peak-season demand into measurable retail traffic without over-discounting the brand.',
-    approach: [
-      'Built the campaign around a limited seasonal window to create genuine urgency.',
-      'Retail-first creative direction with clear call-to-action in every asset.',
-    ],
-    result:
-      'A campaign that hit the seasonal traffic target while keeping the Geddes brand tier intact.',
-    hero: {
-      src: geddesHero,
-      alt: 'Geddes Refrigeration \u201cSummer Sale on all AC units\u201d campaign creative.',
-    },
-    gallery: [{ src: geddesGlacier, alt: 'GRL Glacier air-conditioner advertisement.' }],
     featured: false,
   },
   {

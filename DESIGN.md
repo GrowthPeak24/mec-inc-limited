@@ -181,7 +181,7 @@ Each shadow below is a `--shadow-*` token in `globals.css` (`shadow-cta`, `shado
 - **Card hover** (`box-shadow: 0 30px 60px -30px rgba(15,82,186,0.5)`): case-study cards on hover, with a 4px lift and a 40% sapphire ring.
 - **Pillar card** (`box-shadow: 0 1px 0 rgba(10,14,26,0.06), 0 20px 50px -30px rgba(10,14,26,0.35)`): the one card with a faint resting shadow; hover deepens it. This is the exception, not the pattern.
 - **Matte frame** (`box-shadow: 0 30px 60px -40px rgba(10,14,26,0.45)`): the catering teaser photograph inside its hairline mat.
-- **Frosted tag** (`backdrop-filter: blur(10px) saturate(140%)` over `rgba(10,14,26,0.55)`, with a 12% white border): labels on photography only.
+- **Frosted tag** (`backdrop-filter: blur(10px) saturate(140%)` over `rgba(10,14,26,0.65)`, with a 12% white border): labels on photography only.
 
 ### Named Rules
 **The Response-Only Shadow Rule.** A shadow, lift or zoom is a reply to hover or focus on something that is actually a link or button. If it links nowhere, it does not move.
@@ -216,8 +216,8 @@ Buttons, cards and chips are confident and restrained: full pills, quiet hairlin
 
 ### Inputs / Fields
 - **Style:** 12px corners, 1px `--color-line-field` border (ink at 55%, because a hairline is too faint to mark a control), paper-white fill, `10px 14px` padding, 16px ink text on phones and 14px from `sm`, ink placeholder at 65%. Shared through `inputCls` in `src/components/ui/Field.tsx`.
-- **Error:** red border via `aria-invalid`, with the message directly below the field.
-- **Focus:** the border shifts to solid ink and the outline is suppressed in favour of that border. Form pages keep the base sapphire ring elsewhere.
+- **Error:** `--color-danger` border via `aria-invalid`, with the message directly below the field.
+- **Focus:** the border turns sapphire and the standard 2px sapphire ring shows around it.
 
 ### Navigation
 - **Header:** solid paper, sticky, hairline bottom border, 64px tall on phones and 80px at `md`. Nav links are pills with ink at 75% that hover to a sand fill.

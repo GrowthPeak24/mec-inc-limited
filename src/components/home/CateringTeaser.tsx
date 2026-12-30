@@ -42,7 +42,7 @@ export function CateringTeaser() {
           <Button href="/services/bespoke-catering" variant="primary">
             See catering services
           </Button>
-          <Button href="/quote" variant="outline">
+          <Button href="/quote?service=bespoke-catering" variant="outline">
             Request a catering proposal
           </Button>
         </div>

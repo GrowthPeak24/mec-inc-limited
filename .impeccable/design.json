@@ -288,7 +288,7 @@
       "refersTo": "case-study-card",
       "description": "Discipline label over photography. The only glass element in the system.",
       "html": "<div style=\"padding:24px;background:linear-gradient(135deg,#5b6b8a,#1c2440)\"><span class=\"ds-frost\">Event Production</span></div>",
-      "css": ".ds-frost{display:inline-flex;align-items:center;border-radius:9999px;padding:4px 12px;color:#fff;font:500 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:-0.01em;background:rgba(10,14,26,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%)}"
+      "css": ".ds-frost{display:inline-flex;align-items:center;border-radius:9999px;padding:4px 12px;color:#fff;font:500 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:-0.01em;background:rgba(10,14,26,.65);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%)}"
     },
     {
       "name": "Case Study Card",

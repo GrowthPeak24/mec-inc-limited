@@ -116,7 +116,7 @@ export function FeedbackForm() {
     >
       <fieldset>
         <legend className="mb-2 block text-sm font-medium text-[var(--color-ink)]">
-          Overall rating <span className="text-red-600">*</span>
+          Overall rating <span className="text-[var(--color-danger)]">*</span>
         </legend>
         {/* Real radio inputs so the form is submittable without JS. Labels
             are the interactive surface — visual stars sit inside them. */}
@@ -170,7 +170,7 @@ export function FeedbackForm() {
       <div>
         <label className="block">
           <span className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
-            Your feedback <span className="text-red-600">*</span>
+            Your feedback <span className="text-[var(--color-danger)]">*</span>
           </span>
           <textarea
             name="message"
@@ -255,7 +255,7 @@ export function FeedbackForm() {
           className="mt-0.5 h-4 w-4 rounded border-[var(--color-line-ink)]"
         />
         <span className="text-sm text-[var(--color-ink)]/80">
-          You may quote me on your website or marketing materials.
+          You may quote me publicly on your website or marketing materials.
         </span>
       </label>
 
@@ -269,8 +269,8 @@ export function FeedbackForm() {
             {...invalidProps('consent', fieldErr('consent'))}
           />
           <span className="text-sm text-[var(--color-ink)]">
-            I consent to MEC Inc. contacting me about this feedback.{' '}
-            <span className="text-red-600">*</span>
+            MEC Inc. may keep this feedback and, if I&rsquo;ve left my email, reply to me about it.{' '}
+            <span className="text-[var(--color-danger)]">*</span>
           </span>
         </label>
         <FieldError name="consent">{fieldErr('consent')}</FieldError>
@@ -279,7 +279,7 @@ export function FeedbackForm() {
       {status.kind === 'error' && (
         <p
           role="alert"
-          className="rounded-[var(--radius-md)] border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800"
+          className="rounded-[var(--radius-md)] border border-[var(--color-danger-line)] bg-[var(--color-danger-surface)] px-4 py-3 text-sm text-[var(--color-danger)]"
         >
           {status.message}
         </p>

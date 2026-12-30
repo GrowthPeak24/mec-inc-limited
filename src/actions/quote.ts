@@ -113,6 +113,7 @@ export async function submitQuote(
   }
 
   const reference = newReference();
+  const wantsCatering = data.services.includes('bespoke-catering');
   const designUploadUrl = sanitiseDesignUploadUrl(data.designUploadUrl);
   const { error: insertError } = await supabase.from('quote_requests').insert({
     reference,
@@ -131,8 +132,9 @@ export async function submitQuote(
     budget_band: data.budgetBand || null,
     production_needs: data.productionNeeds,
     theme_preference: data.themePreference ?? null,
-    catering_required: data.cateringRequired,
-    catering_style: data.cateringStyle ?? null,
+    catering_required: wantsCatering,
+    // A style picked before catering was dropped from the brief no longer applies.
+    catering_style: wantsCatering ? (data.cateringStyle ?? null) : null,
     objectives: data.objectives ?? null,
     notes: data.notes ?? null,
     company: data.company,

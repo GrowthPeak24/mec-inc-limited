@@ -1,5 +1,4 @@
 'use client';
-import { useEffect } from 'react';
 import { useFormContext } from 'react-hook-form';
 import type { QuoteInput } from '@/lib/schema/quote';
 import { THEME_OPTIONS, CATERING_STYLE_OPTIONS } from '@/content/quote-options';
@@ -12,6 +11,7 @@ export function Step3Concept() {
     register,
     watch,
     setValue,
+    clearErrors,
     trigger,
     formState: { errors },
   } = useFormContext<QuoteInput>();
@@ -20,19 +20,20 @@ export function Step3Concept() {
     if (errors.cateringStyle) void trigger('cateringStyle');
   };
 
+  // Catering lives in `services` and nowhere else, so this box, step 1, the
+  // review and the notification email can never disagree about it.
   const services = watch('services') ?? [];
-  const cateringRequired = watch('cateringRequired');
+  const wantsCatering = services.includes('bespoke-catering');
+  const cateringIsPrimary = watch('primaryService') === 'bespoke-catering';
 
-  // Auto-imply catering when catering is the only service selected.
-  const onlyCatering =
-    services.length === 1 && services[0] === 'bespoke-catering';
-  useEffect(() => {
-    if (onlyCatering && !cateringRequired) {
-      setValue('cateringRequired', true, { shouldValidate: false });
+  function toggleCatering(wanted: boolean) {
+    const rest = services.filter((s) => s !== 'bespoke-catering');
+    setValue('services', wanted ? [...rest, 'bespoke-catering'] : rest, { shouldDirty: true });
+    if (!wanted) {
+      setValue('cateringStyle', null);
+      clearErrors('cateringStyle');
     }
-  }, [onlyCatering, cateringRequired, setValue]);
-
-  const showCateringStyle = cateringRequired || onlyCatering;
+  }
 
   return (
     <div className="space-y-8">
@@ -70,25 +71,26 @@ export function Step3Concept() {
           <input
             type="checkbox"
             className="mt-0.5 h-4 w-4 rounded border-[var(--color-line-ink)] text-[var(--color-ink)]"
-            {...register('cateringRequired', { onChange: recheckCatering })}
-            disabled={onlyCatering}
+            checked={wantsCatering}
+            onChange={(e) => toggleCatering(e.target.checked)}
+            disabled={wantsCatering && cateringIsPrimary}
           />
           <span>
             <span className="block text-sm font-medium text-[var(--color-ink)]">
               We need catering for this
             </span>
-            {onlyCatering && (
-              <span className="mt-0.5 block text-xs text-[var(--color-ink)]/60">
-                Auto-selected because you chose Bespoke Catering.
+            {wantsCatering && cateringIsPrimary && (
+              <span className="mt-0.5 block text-xs text-[var(--color-ink)]/70">
+                This is your primary need. You can change it in step 1.
               </span>
             )}
           </span>
         </label>
 
-        {showCateringStyle && (
+        {wantsCatering && (
           <fieldset>
             <legend className="mb-3 text-sm font-medium text-[var(--color-ink)]">
-              Catering style
+              Catering style <span className="text-[var(--color-danger)]">*</span>
             </legend>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {CATERING_STYLE_OPTIONS.map((opt) => (
